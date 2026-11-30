@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEEPWOKEN // WIKI — Энциклопедия Roblox Deepwoken</title>
+
+  <!-- Подключение шрифтов Inter и JetBrains Mono для строгой типографики и бейджей -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Конфигурация палитры The Depths / Galebreathe для Tailwind CSS
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            depths: {
+              bg: '#070A09',
+              card: '#0D1311',
+              hover: '#121B18',
+              border: '#1C2B25',
+              emerald: '#10B981',
+              mint: '#34D399',
+              muted: '#8E9E97',
+              bone: '#E6EFEA',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Базовые стили тёмно-изумрудной темы и кастомный скроллбар */
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #070A09;
+      color: #E6EFEA;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      /* Едва заметный атмосферный градиент Глубин сверху */
+      background-image: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.08), transparent 55%);
+      background-attachment: fixed;
+    }
+
+    /* Тонкий минималистичный скроллбар */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070A09;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1C2B25;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10B981;
+    }
+
+    /* Плавные переходы карточек */
+    .wiki-card {
+      background-color: #0D1311;
+      border: 1px solid #1C2B25;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .wiki-card:hover {
+      background-color: #121B18;
+      border-color: rgba(16, 185, 129, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.12);
+    }
+
+    /* Модальное окно */
+    .modal-backdrop {
+      background-color: rgba(4, 7, 6, 0.84);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-panel {
+      background-color: #0D1311;
+      border: 1px solid #1C2B25;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(16, 185, 129, 0.15);
+    }
+
+    /* Скрытие полосы прокрутки в горизонтальной навигации на мобильных */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#10B981]/30 selection:text-[#34D399]">
+
+  <!-- ==================== ВЕРХНЯЯ ШАПКА И ГЛОБАЛЬНЫЙ ПОИСК ==================== -->
+  <header class="sticky top-0 z-40 bg-[#070A09]/95 backdrop-blur-md border-b border-[#1C2B25]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Верхний ряд: Логотип, Глобальный поиск, Счётчик статей -->
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 py-3.5">
+        <!-- Логотип DEEPWOKEN // WIKI с символом Глубин -->
+        <div class="flex items-center justify-between">
+          <button
+            type="button"
+            onclick="resetAllFilters(true)"
+            class="flex items-center gap-3 text-left group focus:outline-none"
+            title="На главную страницу Wiki"
+          >
+            <!-- Минималистичный SVG-символ Глубин / Песни (The Song & Depths Eye) -->
+            <div class="w-9 h-9 rounded-lg bg-[#0D1311] border border-[#1C2B25] group-hover:border-[#10B981] flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5 text-[#10B981] group-hover:text-[#34D399] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <polygon points="12 2 21 12 12 22 3 12 12 2" />
+                <circle cx="12" cy="12" r="3.2" />
+                <line x1="12" y1="2" x2="12" y2="6.5" />
+                <line x1="12" y1="17.5" x2="12" y2="22" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono font-bold tracking-wider text-base sm:text-lg text-[#E6EFEA] group-hover:text-[#34D399] transition-colors">
+                  DEEPWOKEN <span class="text-[#10B981]">//</span> WIKI
+                </span>
+                <span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30">
+                  RU BASE
+                </span>
+              </div>
+              <p class="text-[11px] text-[#8E9E97] leading-tight">
+                Архив Луминантов, Плетений, Клятв и Глубин
+              </p>
+            </div>
+          </button>
+
+          <!-- Компактный счётчик статей для мобильной версии -->
+          <div class="flex md:hidden items-center gap-2">
+            <span id="mobileArticleCounter" class="font-mono text-xs px-2.5 py-1 rounded-md bg-[#0D1311] border border-[#1C2B25] text-[#8E9E97]">
+              Статей: <strong class="text-[#34D399]">0</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Поле живого глобального поиска + Кнопка сброса -->
+        <div class="flex items-center gap-2 w-full md:w-auto md:flex-1 md:max-w-xl">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-[#8E9E97] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="globalSearchInput"
+              type="text"
+              autocomplete="off"
+              placeholder="Поиск по Wiki: 75 HVY, Layer 2, Crypt Blade, Azure, Dawnwalker..."
+              class="w-full pl-10 pr-14 py-2 text-sm rounded-lg bg-[#0D1311] border border-[#1C2B25] text-[#E6EFEA] placeholder-[#8E9E97]/70 focus:outline-none focus:border-[#10B981] focus:ring-1 focus:ring-[#10B981]/40 transition-all"
+            />
+            <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-[#8E9E97] bg-[#070A09] border border-[#1C2B25] rounded absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+              /
+            </kbd>
+          </div>
+
+          <button
+            id="resetFiltersBtn"
+            type="button"
+            onclick="resetAllFilters(false)"
+            class="px-3 py-2 text-xs font-medium rounded-lg bg-[#0D1311] hover:bg-[#121B18] text-[#8E9E97] hover:text-[#34D399] border border-[#1C2B25] hover:border-[#10B981]/50 transition-colors whitespace-nowrap"
+            title="Сбросить поисковый запрос и активные фильтры"
+          >
+            Сбросить фильтры
+          </button>
+        </div>
+
+        <!-- Счётчик найденных статей на десктопе -->
+        <div class="hidden md:flex items-center gap-2">
+          <div class="font-mono text-xs px-3 py-2 rounded-lg bg-[#0D1311] border border-[#1C2B25] text-[#8E9E97]">
+            Найдено статей: <span id="desktopArticleCounter" class="text-[#34D399] font-semibold">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Нижний ряд шапки: Навигационные вкладки разделов -->
+      <nav aria-label="Разделы энциклопедии" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2.5 pt-0.5">
+        <button type="button" data-tab="overview" onclick="switchTab('overview')" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2">
+          <span>Обзор</span>
+          <span class="font-mono text-[11px] opacity-75">Mechanics</span>
+        </button>
+        <button type="button" data-tab="weapons" onclick="switchTab('weapons')" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2">
+          <span>Оружие</span>
+          <span id="count-weapons" class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-[#070A09]/70 text-[#8E9E97]">16</span>
+        </button>
+        <button type="button" data-tab="attunements" onclick="switchTab('attunements')" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2">
+          <span>Магия (Attunements)</span>
+          <span id="count-attunements" class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-[#070A09]/70 text-[#8E9E97]">8</span>
+        </button>
+        <button type="button" data-tab="oaths" onclick="switchTab('oaths')" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2">
+          <span>Клятвы (Oaths)</span>
+          <span id="count-oaths" class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-[#070A09]/70 text-[#8E9E97]">13</span>
+        </button>
+        <button type="button" data-tab="bosses-races" onclick="switchTab('bosses-races')" class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2">
+          <span>Боссы и Расы</span>
+          <span id="count-bosses-races" class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-[#070A09]/70 text-[#8E9E97]">17</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЙ КОНТЕЙНЕР КОНТЕНТА ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Блок результатов глобального поиска (отображается только при вводе текста в поиск) -->
+    <section id="globalSearchSection" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#0D1311] border border-[#10B981]/40">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#10B981] animate-pulse"></span>
+            <h2 class="text-sm sm:text-base font-semibold text-[#E6EFEA]">
+              Результаты глобального поиска по всей Wiki
+            </h2>
+          </div>
+          <p id="searchQuerySummary" class="text-xs text-[#8E9E97] mt-1">
+            Показаны все совпадения по разделам: Оружие, Магия, Клятвы, Боссы, Аспекты и Механики.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="resetAllFilters(false)"
+          class="self-start sm:self-center px-3 py-1.5 text-xs font-mono rounded-lg bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/40 hover:bg-[#10B981]/25 transition-colors"
+        >
+          Очистить поиск ×
+        </button>
+      </div>
+
+      <!-- Сетка найденных элементов -->
+      <div id="globalSearchGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Состояние "Ничего не найдено" -->
+      <div id="globalSearchEmpty" class="hidden text-center py-16 px-4 rounded-xl bg-[#0D1311] border border-[#1C2B25]">
+        <p class="font-mono text-sm text-[#34D399] mb-1">[ НИЧЕГО НЕ НАЙДЕНО В АРХИВЕ ]</p>
+        <p class="text-sm text-[#8E9E97] max-w-md mx-auto mb-4">
+          По вашему запросу не найдено статей. Попробуйте ввести английский термин (например, <span class="font-mono text-[#E6EFEA]">Layer 2</span>, <span class="font-mono text-[#E6EFEA]">75 HVY</span>, <span class="font-mono text-[#E6EFEA]">Shadowcast</span>) или сбросьте фильтры.
+        </p>
+        <button
+          type="button"
+          onclick="resetAllFilters(false)"
+          class="px-4 py-2 text-xs font-medium rounded-lg bg-[#10B981] text-[#070A09] font-semibold hover:bg-[#34D399] transition-colors"
+        >
+          Сбросить фильтры
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 1: ОБЗОР И МЕХАНИКИ (OVERVIEW) ==================== -->
+    <section id="section-overview" class="tab-section space-y-8">
+      <!-- Вводный баннер раздела -->
+      <div class="p-5 sm:p-6 rounded-xl bg-[#0D1311] border border-[#1C2B25] relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <div class="inline-flex items-center gap-2 font-mono text-xs text-[#34D399] bg-[#10B981]/10 border border-[#10B981]/30 px-2.5 py-0.5 rounded">
+              <span>ВЕРСИЯ АРХИВА: VERSE 2</span>
+              <span>•</span>
+              <span>DEEPWOKEN.FANDOM.COM</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold text-[#E6EFEA] tracking-tight">
+              Обзор мира и фундаментальные механики Deepwoken
+            </h1>
+            <p class="text-sm text-[#8E9E97] leading-relaxed">
+              Хардкорная экшн-RPG с акцентом на парирование, построение уникальных билдов (Shrine of Order), исследование затопленных руин и систему необратимой гибели персонажа. Нажмите на любую карточку Резонанса или Мура, чтобы открыть подробную вики-сводку.
+            </p>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 shrink-0">
+            <div class="p-3 rounded-lg bg-[#070A09] border border-[#1C2B25] text-center">
+              <div class="font-mono text-lg font-bold text-[#34D399]">PWR 20</div>
+              <div class="text-[11px] text-[#8E9E97]">Макс. уровень</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[#070A09] border border-[#1C2B25] text-center">
+              <div class="font-mono text-lg font-bold text-[#34D399]">327</div>
+              <div class="text-[11px] text-[#8E9E97]">Очков статов</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[#070A09] border border-[#1C2B25] text-center">
+              <div class="font-mono text-lg font-bold text-[#34D399]">2 LAYERS</div>
+              <div class="text-[11px] text-[#8E9E97]">Глубины</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Сетка ключевых систем мира: Луминанты, Перманентная смерть, Прогрессия -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Карточка 1: Мир Луминантов -->
+        <article class="p-5 rounded-xl bg-[#0D1311] border border-[#1C2B25] flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#34D399] uppercase tracking-wider">География мира</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#070A09] border border-[#1C2B25] text-[#8E9E97]">Luminants</span>
+            </div>
+            <h2 class="text-base font-semibold text-[#E6EFEA]">Мир Луминантов (Luminants)</h2>
+            <p class="text-xs sm:text-sm text-[#8E9E97] leading-relaxed">
+              Океан разделён на два основных региона и подводную бездну:
+            </p>
+            <ul class="space-y-2 text-xs text-[#E6EFEA]">
+              <li class="p-2 rounded-lg bg-[#070A09] border border-[#1C2B25]">
+                <strong class="text-[#34D399]">Etrean Luminant:</strong> стартовые воды (<span class="font-mono text-[11px] text-[#8E9E97]">Etris, Lower/Upper Erisia, Isle of Vigils</span>). Подходит для Power 1–12.
+              </li>
+              <li class="p-2 rounded-lg bg-[#070A09] border border-[#1C2B25]">
+                <strong class="text-[#34D399]">Eastern Luminant:</strong> опасное море (<span class="font-mono text-[11px] text-[#8E9E97]">Songseeker, Starswept Valley, Miner's Landing</span>). Фарм Power 12–20.
+              </li>
+              <li class="p-2 rounded-lg bg-[#070A09] border border-[#1C2B25]">
+                <strong class="text-[#34D399]">The Depths (Layer 1 & 2):</strong> Слой 1 (<span class="font-mono text-[11px] text-[#8E9E97]">Celtor Wastes</span>) и Слой 2 (<span class="font-mono text-[11px] text-[#8E9E97]">Eternal Gale / New Kyrsa</span>) — источник эндгейм-лута.
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Карточка 2: Перманентная смерть -->
+        <article class="p-5 rounded-xl bg-[#0D1311] border border-[#1C2B25] flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#34D399] uppercase tracking-wider">Система жизней</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#070A09] border border-[#1C2B25] text-[#8E9E97]">Permadeath</span>
+            </div>
+            <h2 class="text-base font-semibold text-[#E6EFEA]">Перманентная смерть (Permadeath)</h2>
+            <p class="text-xs sm:text-sm text-[#8E9E97] leading-relaxed">
+              Каждая гибель приближает персонажа к бездне:
+            </p>
+            <ul class="space-y-2 text-xs text-[#E6EFEA]">
+              <li class="p-2 rounded-lg bg-[#070A09] border border-[#1C2B25]">
+                <strong class="text-[#34D399]">2 жизни на поверхности:</strong> первая смерть оставляет полоску чистой; вторая «оскверняет» её (<span class="font-mono text-[11px] text-[#8E9E97]">Stained</span> — ржавый оттенок).
+              </li>
+              <li class="p-2 rounded-lg bg-[#070A09] border border-[#1C2B25]">
+                <strong class="text-[#34D399]">Погружение в Layer 1:</strong> смерть при осквернённой полоске отправляет в Глубины. Подъём возможен через лифт в центре города после прохождения <span class="font-mono text-[11px] text-[#8E9E97]">Depths Trial</span>.
+              </li>
+              <li class="p-2 rounded-lg bg-[#070A09] border border-[#1C2B25]">
+                <strong class="text-[#34D399]">Окончательный Wipe:</strong> гибель внутри Глубин стирает слот и переносит душу в <span class="font-mono text-[11px] text-[#8E9E97]">Fragments of Self</span> с начислением валюты <span class="font-mono text-[11px] text-[#34D399]">Echoes</span>.
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Карточка 3: Прогрессия и Святилища -->
+        <article class="p-5 rounded-xl bg-[#0D1311] border border-[#1C2B25] flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-[#34D399] uppercase tracking-wider">Развитие билда</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#070A09] border border-[#1C2B25] text-[#8E9E97]">Power 1–20</span>
+            </div>
+            <h2 class="text-base font-semibold text-[#E6EFEA]">Прогрессия (Power 1–20) и Shrines</h2>
+            <p class="text-xs sm:text-sm text-[#8E9E97] leading-relaxed">
+              Рост силы строится на тренировке статов и выборе карт:
+            </p>
+            <ul class="space-y-2 text-xs text-[#E6EFEA]">
+              <li class="p-2 rounded-lg bg-[#070A09] border border-[#1C2B25]">
+                <strong class="text-[#34D399]">Инвестиции (15 очков = +1 Power):</strong> получайте опыт в бою и используйте <span class="font-mono text-[11px] text-[#8E9E97]">Training Gear</span>, чтобы поднимать статы до лимита 100.
+              </li>
+              <li class="p-2 rounded-lg bg-[#070A09] border border-[#1C2B25]">
+                <strong class="text-[#34D399]">Колода Талантов и Мантр:</strong> при каждом повышении Power вы тянете карты пассивных талантов (<span class="font-mono text-[11px] text-[#8E9E97]">Common / Rare / Advanced</span>) и боевых мантр.
+              </li>
+              <li class="p-2 rounded-lg bg-[#070A09] border border-[#1C2B25]">
+                <strong class="text-[#34D399]">Shrine of Order:</strong> выравнивает вкачанные характеристики, позволяя сохранить высокоуровневые таланты «до святилища» (Pre-Shrine).
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- 6 Базовых характеристик (Core Attributes) -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold text-[#E6EFEA]">6 Базовых характеристик (Core Attributes)</h2>
+          <span class="font-mono text-xs text-[#8E9E97]">Макс. значение: 100 (102 с аспектом)</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-xl bg-[#0D1311] border border-[#1C2B25] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm text-[#E6EFEA]">Сила (Strength)</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30">STR</span>
+            </div>
+            <p class="text-xs text-[#8E9E97] leading-relaxed">
+              Увеличивает урон по стойке (Posture), пробитие брони и переносимый вес. Ключевые пороги: <span class="font-mono text-[#E6EFEA]">25 STR</span> (Bulldozer), <span class="font-mono text-[#E6EFEA]">40 STR</span> (Showstopper / Unwavering Resolve), <span class="font-mono text-[#E6EFEA]">90 STR</span> (Million Ton Piercer).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0D1311] border border-[#1C2B25] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm text-[#E6EFEA]">Стойкость (Fortitude)</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30">FTD</span>
+            </div>
+            <p class="text-xs text-[#8E9E97] leading-relaxed">
+              Даёт <span class="font-mono text-[#E6EFEA]">+0.5 HP</span> за единицу, повышает физическую защиту и сопротивление дебаффам. Пороги: <span class="font-mono text-[#E6EFEA]">40 FTD</span> (Exo Skeleton), <span class="font-mono text-[#E6EFEA]">50 FTD</span> (To the Finish), <span class="font-mono text-[#E6EFEA]">90 FTD</span> (Reinforced Armor).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0D1311] border border-[#1C2B25] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm text-[#E6EFEA]">Ловкость (Agility)</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30">AGL</span>
+            </div>
+            <p class="text-xs text-[#8E9E97] leading-relaxed">
+              Увеличивает дистанцию переката, высоту паркура, скрытность и окна уклонения. Пороги: <span class="font-mono text-[#E6EFEA]">25 AGL</span> (Speed Demon), <span class="font-mono text-[#E6EFEA]">40 AGL</span> (Ghost — невидимость при идеальном уклонении), <span class="font-mono text-[#E6EFEA]">60 AGL</span> (Tap Dancer).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0D1311] border border-[#1C2B25] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm text-[#E6EFEA]">Интеллект (Intelligence)</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30">INT</span>
+            </div>
+            <p class="text-xs text-[#8E9E97] leading-relaxed">
+              Даёт <span class="font-mono text-[#E6EFEA]">+0.5 Ether</span> за единицу, усиливает зелья и открывает боевые таланты расхода эфира. Пороги: <span class="font-mono text-[#E6EFEA]">40 INT</span> (Overflowing Dam), <span class="font-mono text-[#E6EFEA]">45 INT</span> (Master Craftsman), <span class="font-mono text-[#E6EFEA]">75 INT</span> (Saltchemist).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0D1311] border border-[#1C2B25] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm text-[#E6EFEA]">Сила воли (Willpower)</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30">WLL</span>
+            </div>
+            <p class="text-xs text-[#8E9E97] leading-relaxed">
+              Защищает Рассудок (Sanity) в Глубинах и увеличивает резервуар Эфира. Пороги: <span class="font-mono text-[#E6EFEA]">20 WLL</span> (Old Habits Die Hard), <span class="font-mono text-[#E6EFEA]">40 WLL</span> (Azure Flames / Blindseer), <span class="font-mono text-[#E6EFEA]">100 FTD + 100 WLL</span> (Brick Wall).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0D1311] border border-[#1C2B25] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-sm text-[#E6EFEA]">Харизма (Charisma)</span>
+              <span class="font-mono text-xs px-2 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30">CHA</span>
+            </div>
+            <p class="text-xs text-[#8E9E97] leading-relaxed">
+              Накладывает статус <span class="font-mono text-[#E6EFEA]">Charm</span> (враг наносит на 10% меньше урона и получает +10% урона от вас). Пороги: <span class="font-mono text-[#E6EFEA]">25 CHA</span> (Charismatic Cast + Tough Love), <span class="font-mono text-[#E6EFEA]">55 CHA</span> (Chaotic Charm / Dazing Finisher).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Резонансы / Колокола (Resonances) и Муры (Murmurs) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Резонансы (7 колонок) -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-[#E6EFEA]">Резонансы / Колокола (Resonances)</h2>
+            <span class="font-mono text-xs text-[#34D399]">Активация: клавиша C</span>
+          </div>
+          <div id="resonancesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Муры (5 колонок) -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-semibold text-[#E6EFEA]">Муры (Murmurs)</h2>
+            <span class="font-mono text-xs text-[#34D399]">Шёпот Песни (H / G)</span>
+          </div>
+          <div id="murmursGrid" class="grid grid-cols-1 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 2: ОРУЖИЕ (WEAPONS) ==================== -->
+    <section id="section-weapons" class="tab-section hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-xl bg-[#0D1311] border border-[#1C2B25]">
+        <div>
+          <h1 class="text-xl font-bold text-[#E6EFEA]">Арсенал Оружия (Weapons)</h1>
+          <p class="text-xs sm:text-sm text-[#8E9E97] mt-1">
+            Характеристики базового урона, скорости замаха (Swing Speed), веса (Weight) и требований. Нажмите на карточку для просмотра способа получения и критов.
+          </p>
+        </div>
+
+        <!-- Фильтры категорий оружия -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Фильтр типа оружия">
+          <button type="button" data-weapon-filter="all" onclick="setWeaponFilter('all')" class="weapon-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+            Все (16)
+          </button>
+          <button type="button" data-weapon-filter="light" onclick="setWeaponFilter('light')" class="weapon-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+            Лёгкое (Light)
+          </button>
+          <button type="button" data-weapon-filter="medium" onclick="setWeaponFilter('medium')" class="weapon-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+            Среднее (Medium)
+          </button>
+          <button type="button" data-weapon-filter="heavy" onclick="setWeaponFilter('heavy')" class="weapon-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+            Тяжёлое (Heavy)
+          </button>
+        </div>
+      </div>
+
+      <!-- Сетка карточек оружия -->
+      <div id="weaponsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 3: МАГИЯ / ПЛЕТЕНИЯ (ATTUNEMENTS) ==================== -->
+    <section id="section-attunements" class="tab-section hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-xl bg-[#0D1311] border border-[#1C2B25]">
+        <div>
+          <h1 class="text-xl font-bold text-[#E6EFEA]">Магия и Плетения Песни (Attunements)</h1>
+          <p class="text-xs sm:text-sm text-[#8E9E97] mt-1">
+            Все 8 стихийных и запретных путей управления Песней (The Song), включая легендарные подпути (Paths) и квесты разблокировки.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-attunement-filter="all" onclick="setAttunementFilter('all')" class="attunement-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+            Все пути (8)
+          </button>
+          <button type="button" data-attunement-filter="elemental" onclick="setAttunementFilter('elemental')" class="attunement-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+            Базовые стихии (4)
+          </button>
+          <button type="button" data-attunement-filter="special" onclick="setAttunementFilter('special')" class="attunement-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+            Секретные / Особые (4)
+          </button>
+        </div>
+      </div>
+
+      <!-- Сетка карточек магии -->
+      <div id="attunementsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 4: КЛЯТВЫ (OATHS) ==================== -->
+    <section id="section-oaths" class="tab-section hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-xl bg-[#0D1311] border border-[#1C2B25]">
+        <div>
+          <h1 class="text-xl font-bold text-[#E6EFEA]">Священные Клятвы (Oaths)</h1>
+          <p class="text-xs sm:text-sm text-[#8E9E97] mt-1">
+            Персонаж может принести только одну Клятву. Нарушение обета (Oathbreak) стирает способности и требует искупления у Yun'Shul.
+          </p>
+        </div>
+
+        <!-- Фильтры клятв -->
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Фильтр типа клятвы">
+          <button type="button" data-oath-filter="all" onclick="setOathFilter('all')" class="oath-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+            Все (13)
+          </button>
+          <button type="button" data-oath-filter="combat" onclick="setOathFilter('combat')" class="oath-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+            Боевые
+          </button>
+          <button type="button" data-oath-filter="utility" onclick="setOathFilter('utility')" class="oath-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all">
+            Утилити / Саппорт
+          </button>
+        </div>
+      </div>
+
+      <!-- Сетка карточек клятв -->
+      <div id="oathsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 5: БОССЫ И АСПЕКТЫ (РАСЫ) ==================== -->
+    <section id="section-bosses-races" class="tab-section hidden space-y-8">
+      <!-- Подраздел 5.1: Компактная таблица Боссов -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h1 class="text-xl font-bold text-[#E6EFEA]">Мировые и Подземные Боссы (Bosses)</h1>
+            <p class="text-xs sm:text-sm text-[#8E9E97]">
+              Нажмите на строку любого босса, чтобы открыть фазы боя, советы по парированию и полный список наград.
+            </p>
+          </div>
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#0D1311] border border-[#1C2B25] text-[#34D399] self-start">
+            7 ключевых боссов
+          </span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[#1C2B25] bg-[#0D1311]">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#1C2B25] bg-[#070A09]/80 font-mono text-[11px] uppercase tracking-wider text-[#8E9E97]">
+                <th class="py-3 px-4">Босс (Boss)</th>
+                <th class="py-3 px-4">Локация (Location)</th>
+                <th class="py-3 px-4">Рек. Power</th>
+                <th class="py-3 px-4">Ключевой лут (Key Loot)</th>
+                <th class="py-3 px-4 text-right">Детали</th>
+              </tr>
+            </thead>
+            <tbody id="bossesTableBody" class="divide-y divide-[#1C2B25] text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Подраздел 5.2: Справочник Аспектов / Рас -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-bold text-[#E6EFEA]">Аспекты / Расы (Aspects)</h2>
+            <p class="text-xs sm:text-sm text-[#8E9E97]">
+              Врождённые бонусы к характеристикам (+2/+2) и уникальные расовые пассивные таланты. Нажмите на карточку для подробностей.
+            </p>
+          </div>
+          <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#0D1311] border border-[#1C2B25] text-[#34D399] self-start">
+            10 основных Аспектов
+          </span>
+        </div>
+
+        <div id="aspectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ПОДВАЛ САЙТА ==================== -->
+  <footer class="border-t border-[#1C2B25] bg-[#070A09] mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8E9E97]">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+        <span>DEEPWOKEN // WIKI — Неофициальный русскоязычный справочник по мотивам</span>
+        <a href="https://deepwoken.fandom.com/wiki/Deepwoken_Wiki" target="_blank" rel="noopener noreferrer" class="text-[#34D399] hover:underline font-mono">
+          deepwoken.fandom.com
+        </a>
+      </div>
+      <div class="font-mono text-[11px] text-[#8E9E97]">
+        Нажмите <kbd class="px-1.5 py-0.5 rounded bg-[#0D1311] border border-[#1C2B25] text-[#E6EFEA]">/</kbd> для поиска • <kbd class="px-1.5 py-0.5 rounded bg-[#0D1311] border border-[#1C2B25] text-[#E6EFEA]">ESC</kbd> закрыть окно
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ПОЛНОЙ ВИКИ-СВОДКИ ==================== -->
+  <div
+    id="wikiModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 modal-backdrop"
+    onclick="handleModalBackdropClick(event)"
+  >
+    <div class="modal-panel w-full max-w-2xl max-h-[90vh] rounded-2xl flex flex-col overflow-hidden">
+      <!-- Шапка модального окна -->
+      <div class="flex items-start justify-between gap-4 p-5 border-b border-[#1C2B25] bg-[#070A09]/60">
+        <div class="space-y-1.5">
+          <div id="modalBadges" class="flex flex-wrap items-center gap-1.5"></div>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-[#E6EFEA] leading-snug">
+            Название статьи
+          </h3>
+          <p id="modalSubtitle" class="font-mono text-xs text-[#34D399]">
+            English Original Term
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="closeWikiModal()"
+          aria-label="Закрыть модальное окно"
+          class="p-2 rounded-lg bg-[#0D1311] hover:bg-[#121B18] text-[#8E9E97] hover:text-[#E6EFEA] border border-[#1C2B25] transition-colors shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Прокручиваемое тело модального окна -->
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-5 text-sm leading-relaxed"></div>
+
+      <!-- Нижняя панель модального окна -->
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-t border-[#1C2B25] bg-[#070A09]/60 text-xs">
+        <a
+          id="modalWikiLink"
+          href="https://deepwoken.fandom.com/wiki/Deepwoken_Wiki"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 font-mono text-[#34D399] hover:underline"
+        >
+          <span>Открыть на Deepwoken Fandom</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+        </a>
+        <button
+          type="button"
+          onclick="closeWikiModal()"
+          class="px-4 py-1.5 rounded-lg bg-[#10B981] hover:bg-[#34D399] text-[#070A09] font-semibold transition-colors"
+        >
+          Закрыть
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ДАННЫЕ И ЛОГИКА WIKI ==================== -->
+  <script>
+    /**
+     * Полная структурированная база знаний Deepwoken Wiki (RU + EN терминология).
+     * Включает: Оружие (16), Магию/Плетения (8), Клятвы (13), Боссов (7), Аспекты/Расы (10),
+     * а также Резонансы (6) и Муры (3) для раздела Обзора и глобального поиска.
+     */
+    const WIKI_DATA = {
+      weapons: [
+        // --- LIGHT WEAPONS ---
+        {
+          id: 'wpn-stiletto',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Light',
+          category: 'light',
+          categoryLabel: 'Лёгкое (Light)',
+          name: 'Стилет',
+          enName: 'Stiletto',
+          reqBadge: '0 LHT',
+          reqList: ['0 Light Weapon (Стартовое)'],
+          stats: { damage: '11.0', speed: '1.25x', weight: '2', pen: '0%' },
+          obtainmentShort: 'Выбор при создании персонажа или покупка у оружейников (Etris / Isle of Vigils).',
+          summary: 'Классический быстрый стартовый кинжал с минимальным весом и высокой скоростью атак. Позволяет агрессивно прессинговать противника после парирования.',
+          obtainmentSteps: [
+            'Выберите Stiletto в меню создания персонажа в качестве стартового оружия.',
+            'Либо купите у кузнеца в Etris или Isle of Vigils за небольшое количество Notes.',
+            'Часто выпадает из базовых бандитов в Lower Erisia.'
+          ],
+          abilities: [
+            'Стандартный критический удар кинжала: быстрый выпад вперёд с малым временем восстановления.',
+            'Отлично сочетается с талантами кровотечения (Bleed) и быстрыми комбинациями после переката.'
+          ],
+          tips: 'Идеален для комфортного старта на Power 1–8, но ближе к мидгейму стоит заменить на Krulian Knife или рапиры/кастеты.',
+          wikiSlug: 'Stiletto',
+          tags: ['light', 'dagger', 'starter', '0 lht', 'стилет', 'кинжал']
+        },
+        {
+          id: 'wpn-jus-karita',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Light',
+          category: 'light',
+          categoryLabel: 'Лёгкое (Light)',
+          name: 'Джус Карита',
+          enName: 'Jus Karita',
+          reqBadge: '40 LHT',
+          reqList: ['40 Light Weapon', 'Отсутствие экипированного оружия в руках'],
+          stats: { damage: '14.0', speed: '1.14x', weight: '3', pen: '20%' },
+          obtainmentShort: 'Обучение у мастера Zana в Erisia или у странствующего тренера при наличии 40 LHT.',
+          summary: 'Боевое искусство ударов ногами с естественным пробитием брони (20% PEN) и стремительными сериями атак, позволяющее применять уникальные боевые приёмы ногами.',
+          obtainmentSteps: [
+            'Прокачайте характеристику Light Weapon минимум до 40 единиц.',
+            'Найдите мастера стиля Jus Karita в Erisia (в районе Stone Knights / руин) или в Miner\'s Landing.',
+            'Поговорите с NPC и пройдите диалог обучения — стиль разблокируется в виде таланта и приёма (Mantra).'
+          ],
+          abilities: [
+            'Критический удар: стремительный удар с разворота в прыжке с высокой дальностью сближения.',
+            'Открывает доступ к эксклюзивным мантрам и талантам ног (например, Skyshatter Kick).'
+          ],
+          tips: 'Врождённые 20% Armor PEN делают Jus Karita грозным выбором для скоростных дуэльных билдов и связки с Jetstriker.',
+          wikiSlug: 'Jus_Karita',
+          tags: ['light', 'fist', 'kick', '40 lht', 'jus karita', 'джус карита', 'ноги']
+        },
+        {
+          id: 'wpn-way-of-navae',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Light',
+          category: 'light',
+          categoryLabel: 'Лёгкое (Light)',
+          name: 'Путь Навэ',
+          enName: 'Way of Navae',
+          reqBadge: '30 LHT',
+          reqList: ['30 Light Weapon', 'Высокая репутация у Children of Navae'],
+          stats: { damage: '14.5', speed: '1.12x', weight: '4', pen: '0%' },
+          obtainmentShort: 'Спасти пленника Navaen Hostage в Erisia и доставить в лагерь Детей Навэ (Etrean Wilds / Meteor Isle).',
+          summary: 'Древний кулачный стиль кочевников Детей Навэ (Children of Navae). Каждый удар посвящён созвездиям, а критический удар сокрушает блок противника.',
+          obtainmentSteps: [
+            'Найдите случайное событие в Lower/Upper Erisia или Fort Merit, где бандиты удерживают пленника (Navaen Hostage).',
+            'Освободите пленника, взвалите его на плечо (клавиша V) и отнесите в лагерь кочевников в Etrean Wilds или на Meteor Isle.',
+            'После разблокировки стиль становится доступен прямо при создании новых персонажей.'
+          ],
+          abilities: [
+            'Критический удар: мощный нисходящий удар ногой с задержкой, который мгновенно пробивает блок (Guardbreak).',
+            'Позволяет переключаться между изученными кулачными стилями клавишей Y.'
+          ],
+          tips: 'Используйте подкат + прыжок (Slide Jump) перед нажатием критического удара, чтобы неожиданно сократить дистанцию и сломать стойку врага.',
+          wikiSlug: 'Way_of_Navae',
+          tags: ['light', 'fist', '30 lht', 'navae', 'way of navae', 'путь навэ', 'кулаки']
+        },
+        {
+          id: 'wpn-rosens-peacemaker',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Light / Rifle',
+          category: 'light',
+          categoryLabel: 'Лёгкое (Light)',
+          name: 'Миротворец Розена',
+          enName: "Rosen's Peacemaker",
+          reqBadge: '75 LHT',
+          reqList: ['75 LHT (в сборках Стрелка)', 'Штык-винтовка мастерской работы'],
+          stats: { damage: '21.0', speed: '1.00x', weight: '5', pen: '10%' },
+          obtainmentShort: 'Редкий дроп из сундуков Layer 2 (New Kyrsa / Chaser), Miner\'s Landing или засад Summer Company.',
+          summary: 'Легендарное огнестрельное оружие оружейника Розена, сочетающее ближний бой штыком и дальние выстрелы, способные провоцировать парирование без оглушения стрелка.',
+          obtainmentSteps: [
+            'Фармите сундуки второго слоя Глубин (Layer 2 — New Kyrsa и награду за победу над Chaser).',
+            'Альтернативно встречается в луте Miner\'s Landing и при зачистке событий фракции Summer Company / Ignition Union.',
+            'Требует запаса патронов (Bullet Casings) для усиленных выстрелов.'
+          ],
+          abilities: [
+            'Талант Rosen\'s Technique: сокращает перезарядку таланта Tactical Reload на 45 секунд (с 90 до 45 сек).',
+            'Критический выстрел (множитель 1.5x): выпускает скоростной снаряд; парирование на дальней дистанции не станит стрелка.'
+          ],
+          tips: 'Комбинируйте ближние удары с мгновенными выстрелами после финтов, чтобы сбивать тайминг парирования соперника.',
+          wikiSlug: "Rosen's_Peacemaker",
+          tags: ['light', 'rifle', 'gun', '75 lht', 'rosen', 'peacemaker', 'layer 2', 'миротворец розена']
+        },
+        {
+          id: 'wpn-krulian-knife',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Light',
+          category: 'light',
+          categoryLabel: 'Лёгкое (Light)',
+          name: 'Крулианский нож',
+          enName: 'Krulian Knife',
+          reqBadge: '75 LHT',
+          reqList: ['75 Light Weapon'],
+          stats: { damage: '15.5', speed: '1.22x', weight: '3', pen: '10%' },
+          obtainmentShort: 'Выпадает с Ministry Bloodrender (Derelict Highchurch), из сундуков Глубин и боссов.',
+          summary: 'Изогнутый ритуальный клинок из тёмного сплава, обладающий высокой скоростью атак, солидным уроном для лёгкого класса и телепортирующим критическим выпадом.',
+          obtainmentSteps: [
+            'Побеждайте элитных противников Ministry Bloodrender в локации Derelict Highchurch (Eastern Luminant).',
+            'Также выпадает из сундуков в The Depths (Layer 1 и Layer 2) и за победу над высокоуровневыми боссами.'
+          ],
+          abilities: [
+            'Уникальный критический удар: стремительный рывок-разрез сквозь цель, позволяющий заходить за спину и сбивать фокус.',
+            'Отличное скалирование от Light Weapon при сохранении сверхбыстрой анимации M1.'
+          ],
+          tips: 'Один из лучших кинжалов для ассасин-билдов с Shadowcast или Bloodrend благодаря взрывному темпу атак.',
+          wikiSlug: 'Krulian_Knife',
+          tags: ['light', 'dagger', '75 lht', 'krulian', 'крулианский нож', 'кинжал']
+        },
+
+        // --- MEDIUM WEAPONS ---
+        {
+          id: 'wpn-shattered-katana',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Medium',
+          category: 'medium',
+          categoryLabel: 'Среднее (Medium)',
+          name: 'Сломанная катана',
+          enName: 'Shattered Katana',
+          reqBadge: '30 MED',
+          reqList: ['30 Medium Weapon'],
+          stats: { damage: '18.5', speed: '1.05x', weight: '5', pen: '0%' },
+          obtainmentShort: 'Сундуки в Upper Erisia, Songseeker Wilds, Crypt of the Unbroken и мини-боссы.',
+          summary: 'Обломок мастерской катаны с агрессивным двуручным/одноручным хватом и фирменным рывком-ударом, популярный в PvP-сборках среднего веса.',
+          obtainmentSteps: [
+            'Исследуйте сундуки в Songseeker Wilds, Crypt of the Unbroken и на кораблях в Eastern Luminant.',
+            'Регулярно выпадает с мобов и мини-боссов среднего и высокого уровня.'
+          ],
+          abilities: [
+            'Критический удар катаны: быстрый горизонтальный рывок-рассечение с солидным уроном по стойке.',
+            'Позволяет использовать специализированные таланты катан (например, Quick Draw / Master Katana).'
+          ],
+          tips: 'Надёжный и доступный клинок с отличными хитбоксами и предсказуемыми таймингами для отработки парирования.',
+          wikiSlug: 'Shattered_Katana',
+          tags: ['medium', 'katana', 'sword', '30 med', 'shattered katana', 'сломанная катана']
+        },
+        {
+          id: 'wpn-forgotten-gladius',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Medium',
+          category: 'medium',
+          categoryLabel: 'Среднее (Medium)',
+          name: 'Забытый гладиус',
+          enName: 'Forgotten Gladius',
+          reqBadge: '40 MED',
+          reqList: ['40 Medium Weapon'],
+          stats: { damage: '19.5', speed: '1.06x', weight: '5', pen: '5%' },
+          obtainmentShort: 'Сундуки в The Depths (Layer 1), Crypt of the Unbroken и руины Древних.',
+          summary: 'Реликтовый короткий меч легионов прошлого. Отличается повышенным скалированием от характеристики Medium Weapon (7.5) и высокой скоростью для своего урона.',
+          obtainmentSteps: [
+            'Фармите сундуки в The Depths (Celtor Wastes) после зачистки волн монстров или событий.',
+            'Также встречается в сундуках Crypt of the Unbroken в Etrean Luminant.'
+          ],
+          abilities: [
+            'Одноручный хват позволяет свободно носить щит или парирующий кинжал в левой руке без потери скорости.',
+            'Высокий коэффициент скалирования от MED делает его конкурентоспособным даже на Power 20.'
+          ],
+          tips: 'Отличный выбор для билдов со щитом или смешанных маго-мечников, не желающих вкладывать 75+ очков в оружие.',
+          wikiSlug: 'Forgotten_Gladius',
+          tags: ['medium', 'sword', '40 med', 'forgotten gladius', 'забытый гладиус']
+        },
+        {
+          id: 'wpn-curved-blade-of-winds',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Medium / Gale',
+          category: 'medium',
+          categoryLabel: 'Среднее (Medium)',
+          name: 'Изогнутый клинок ветров',
+          enName: 'Curved Blade of Winds',
+          reqBadge: '75 Galebreathe + 25 MED',
+          reqList: ['75 Galebreathe', '25 Medium Weapon', 'Power 10+'],
+          stats: { damage: '17.5', speed: '1.08x', weight: '5', pen: '10%' },
+          obtainmentShort: 'Дроп с Duke Erisia, из сундуков The Depths (Layer 1) и событий Wind.',
+          summary: 'Легендарный стихийный меч, сотканный из сгущённого ветра. Скалируется сразу от Galebreathe и Medium Weapon, а его критический удар выпускает серию ветряных клинков.',
+          obtainmentSteps: [
+            'Побеждайте босса Duke Erisia в его поместье в Erisia (один из самых надёжных источников).',
+            'Также с редким шансом выпадает из сундуков в The Depths (Layer 1) и с высокоуровневых ветряных врагов.'
+          ],
+          abilities: [
+            'Уникальный многоударный критический приём: серия стремительных ветряных разрезов, сбивающих врага с толку и накладывающих статус Winded/Suffocate.',
+            'Не требует зачарования (Unenchantable), так как обладает врождённой стихийной силой Ветра.'
+          ],
+          tips: 'Позволяет сэкономить очки в Medium Weapon (достаточно 25 MED), вложив максимум в 80–100 Galebreathe и выживаемость.',
+          wikiSlug: 'Curved_Blade_of_Winds',
+          tags: ['medium', 'galebreathe', '75 galebreathe', '25 med', 'curved blade', 'duke erisia', 'изогнутый клинок ветров']
+        },
+        {
+          id: 'wpn-stormseye',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Medium / Thunder',
+          category: 'medium',
+          categoryLabel: 'Среднее (Medium)',
+          name: 'Око Шторма',
+          enName: 'Stormseye',
+          reqBadge: '75 Thundercall + 75 MED',
+          reqList: ['75 Thundercall', '75 Medium Weapon'],
+          stats: { damage: '22.0', speed: '1.00x', weight: '6', pen: '15%' },
+          obtainmentShort: 'Дроп с босса Ferryman (Boatman\'s Watch) и редкие сундуки Глубин.',
+          summary: 'Грозовая винтовка-клинок, заряженная энергией молний. Выпускает разряды электричества, не требует обычных пуль и накладывает шок на противников.',
+          obtainmentSteps: [
+            'Победите босса The Ferryman на острове Boatman\'s Watch (используйте рыбацкую лодку и фонарь).',
+            'С определённым шансом винтовка появится в сундуке награды после победы над Паромщиком.'
+          ],
+          abilities: [
+            'Стреляет сгустками молнии без расхода патронов (использует энергию грозы).',
+            'Критический выстрел выпускает мощный разряд, пробивающий дистанцию и прерывающий каст мантр.'
+          ],
+          tips: 'Идеально раскрывается в связке с подпутём Surge (Thundercall) для мгновенного накопления зарядов на дистанции.',
+          wikiSlug: 'Stormseye',
+          tags: ['medium', 'thundercall', 'rifle', '75 thundercall', '75 med', 'stormseye', 'ferryman', 'око шторма']
+        },
+        {
+          id: 'wpn-alloyed-vigil-longsword',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Medium',
+          category: 'medium',
+          categoryLabel: 'Среднее (Medium)',
+          name: 'Легированный длинный меч Виджила',
+          enName: 'Alloyed Vigil Longsword',
+          reqBadge: '40 MED',
+          reqList: ['40 Medium Weapon', 'Vigil Longsword + Pluripotent Alloy'],
+          stats: { damage: '20.5', speed: '1.04x', weight: '6', pen: '5%' },
+          obtainmentShort: 'Улучшение обычного Vigil Longsword на наковальне с помощью Pluripotent Alloy.',
+          summary: 'Усиленная версия классического длинного меча школы Виджилов, перекованная с применением редкого сплава. Обладает эталонным балансом скорости, радиуса и урона.',
+          obtainmentSteps: [
+            'Приобретите или выбейте стандартный Vigil Longsword (продаётся в Isle of Vigils).',
+            'Добудьте Pluripotent Alloy (падает с Duke Erisia, Primadon, Chaser или в Layer 2).',
+            'Подойдите к кузнечной наковальне (Blacksmith Anvil) и перекуйте меч в легированную версию.'
+          ],
+          abilities: [
+            'Универсальный мувсет длинного меча: отличная дальность колющих и рубящих ударов, удобный критический выпад.',
+            'Поддерживает любые зачарования (Enchantments) и камни модификации.'
+          ],
+          tips: 'Эталонный меч для игроков, ценящих чистую механику фехтования без лишней вычурности анимаций.',
+          wikiSlug: 'Alloyed_Vigil_Longsword',
+          tags: ['medium', 'sword', 'alloyed', '40 med', 'vigil longsword', 'меч виджила']
+        },
+
+        // --- HEAVY WEAPONS ---
+        {
+          id: 'wpn-enforcers-axe',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Heavy',
+          category: 'heavy',
+          categoryLabel: 'Тяжёлое (Heavy)',
+          name: 'Топор Палача',
+          enName: "Enforcer's Axe",
+          reqBadge: '75 HVY',
+          reqList: ['75 Heavy Weapon'],
+          stats: { damage: '27.5', speed: '0.86x', weight: '8', pen: '10%' },
+          obtainmentShort: 'Выпадает с босса-стража Enforcer в испытании Глубин (Depths Trial) и в Layer 1.',
+          summary: 'Массивная секира Стражей Глубин. Славится высокой скоростью для тяжёлого класса, огромным уроном по стойке и сокрушительным вращающимся критическим ударом.',
+          obtainmentSteps: [
+            'Достигните Power 15+ и войдите в лифт вознесения в центре The Depths (Layer 1).',
+            'Победите Стража (Enforcer) в испытании — из сундука с высоким шансом выпадет Enforcer\'s Axe.'
+          ],
+          abilities: [
+            'Критический удар секиры: мощный круговой вихрь с гипербронёй (Hyperarmor), наносящий колоссальный урон по блоку.',
+            'Отлично подходит для быстрого слома щита Duke Erisia.'
+          ],
+          tips: 'Лучший трамплин в эндгейм-PvE до получения Evanspear Hand Axe в Layer 2.',
+          wikiSlug: "Enforcer's_Axe",
+          tags: ['heavy', 'greataxe', '75 hvy', 'enforcer', 'depths', 'топор палача']
+        },
+        {
+          id: 'wpn-evanspear-hand-axe',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Heavy / PvE Мета',
+          category: 'heavy',
+          categoryLabel: 'Тяжёлое (Heavy)',
+          name: 'Топор Эванспир',
+          enName: 'Evanspear Hand Axe',
+          reqBadge: '75 HVY • Layer 2',
+          reqList: ['75 Heavy Weapon'],
+          stats: { damage: '29.0', speed: '0.87x', weight: '8', pen: '15%' },
+          obtainmentShort: 'Сундуки второго слоя Глубин (Layer 2: The Eternal Gale, New Kyrsa, Chaser).',
+          summary: 'Абсолютная PvE-мета Deepwoken. Обладает феноменальным базовым уроном, встроенным кровотечением и высокой скоростью для двуручного топора.',
+          obtainmentSteps: [
+            'Отправьтесь во второй слой Глубин (Layer 2 — через Castle Light или после зачистки глубинных врат).',
+            'Открывайте сундуки в The Eternal Gale, городе New Kyrsa или за победу над боссом Chaser.'
+          ],
+          abilities: [
+            'Врождённый эффект кровотечения (Bleed) на каждой атаке, многократно повышающий итоговый DPS по боссам и монстрам.',
+            'Совместим с топ-зачарованиями для PvE: Astral, Grim, Providence Thorns или Vamp.'
+          ],
+          tips: 'С зачарованием Astral или Grim превращает зачистку Layer 2, Diluvian Mechanism и боссов в скоростной фарм.',
+          wikiSlug: 'Evanspear_Hand_Axe',
+          tags: ['heavy', 'greataxe', '75 hvy', 'layer 2', 'pve', 'meta', 'evanspear', 'топор эванспир']
+        },
+        {
+          id: 'wpn-railblade',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Heavy / Layer 2',
+          category: 'heavy',
+          categoryLabel: 'Тяжёлое (Heavy)',
+          name: 'Рельсовый клинок',
+          enName: 'Railblade',
+          reqBadge: '100 HVY (80+ HVY)',
+          reqList: ['80–100 Heavy Weapon (макс. урон на 100 HVY)', 'Power 10+'],
+          stats: { damage: '30.5', speed: '0.84x', weight: '9', pen: '25%' },
+          obtainmentShort: 'Эксклюзивный дроп из сундуков второго слоя Глубин (Layer 2 — New Kyrsa / Eternal Gale / Chaser).',
+          summary: 'Термический двуручный меч Союза Зажигания (Ignition Union), созданный для экспедиций в Layer 2. Имеет 25% пробития брони и поджигает врагов при критическом ударе.',
+          obtainmentSteps: [
+            'Погрузитесь во второй слой Глубин (Layer 2).',
+            'Обыскивайте сундуки в New Kyrsa и Eternal Gale или побеждайте Chaser — Railblade выпадает как редкий трофей.'
+          ],
+          abilities: [
+            'Наземный крит: таран плечом с опрокидыванием (Knockdown) и последующим выбросом пламени.',
+            'Воздушный крит: сокрушительный удар сверху вниз с огненным взрывом (перезарядка 9 сек, считается M1-атакой).'
+          ],
+          tips: 'Благодаря тегу M1 на критическом ударе, крит Railblade активирует зачарования и таланты обычных ударов!',
+          wikiSlug: 'Railblade',
+          tags: ['heavy', 'greatsword', '100 hvy', '80 hvy', 'layer 2', 'railblade', 'рельсовый клинок']
+        },
+        {
+          id: 'wpn-crypt-blade',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Heavy / Shadow',
+          category: 'heavy',
+          categoryLabel: 'Тяжёлое (Heavy)',
+          name: 'Клинок Склепа',
+          enName: 'Crypt Blade',
+          reqBadge: '80 Shadowcast',
+          reqList: ['80 Shadowcast (не требует HVY!)'],
+          stats: { damage: '24.0', speed: '0.83x', weight: '8', pen: '10%' },
+          obtainmentShort: 'Редкий дроп из сундуков The Depths (Layer 1 / Layer 2) и событий в Глубинах.',
+          summary: 'Проклятый двуручный меч чистой Тени, не требующий ни одного очка в Heavy Weapon. Наносит физический и теневой урон, вытягивая Эфир из врагов.',
+          obtainmentSteps: [
+            'Фармите сундуки в The Depths (Layer 1 — особенно в районе мостов и элитных монстров) и в Layer 2.',
+            'Не требует инвестиций в оружейную характеристику — весь урон скалируется от Shadowcast.'
+          ],
+          abilities: [
+            'Уникальный теневой критический удар: призыв теневого взрыва/разреза с наложением эффекта истощения Эфира.',
+            'Освобождает 75–100 очков характеристик для прокачки 90 Fortitude или Shrine of Order.'
+          ],
+          tips: 'Один из самых популярных мечей для магов-танков на Shadowcast благодаря нулевым требованиям к HVY.',
+          wikiSlug: 'Crypt_Blade',
+          tags: ['heavy', 'shadowcast', '80 shadowcast', 'crypt blade', 'depths', 'клинок склепа']
+        },
+        {
+          id: 'wpn-gran-sudaruska',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Heavy / Frost',
+          category: 'heavy',
+          categoryLabel: 'Тяжёлое (Heavy)',
+          name: 'Гран Сударушка',
+          enName: 'Gran Sudaruska',
+          reqBadge: '80 Frostdraw',
+          reqList: ['80 Frostdraw (75+ ICE / 40 HVY в ранних версиях; 80 ICE в актуальном)'],
+          stats: { damage: '24.5', speed: '0.83x', weight: '8.5', pen: '5%' },
+          obtainmentShort: 'Редкий дроп из сундуков The Depths (Layer 1) и Layer 2.',
+          summary: 'Монументальная ледяная секира, скалирующаяся от Frostdraw. Замораживает противников при серии ударов и выпускает ледяной шквал критическим приёмом.',
+          obtainmentSteps: [
+            'Фармите сундуки в The Depths (Celtor Wastes) и в локациях Layer 2.',
+            'Отлично синергирует с подпутём Crystalization (Кристаллизация).'
+          ],
+          abilities: [
+            'Уникальный ледяной критический удар: создаёт ледяной всплеск по площади перед персонажем, накладывая холод/кристаллы.',
+            'Огромный радиус поражения и высокий урон по стойке.'
+          ],
+          tips: 'Сочетайте с талантами кристаллизации льда: несколько ударов секирой мгновенно взрывают кристаллы на враге.',
+          wikiSlug: 'Gran_Sudaruska',
+          tags: ['heavy', 'frostdraw', '80 frostdraw', 'gran sudaruska', 'depths', 'гран сударушка']
+        },
+        {
+          id: 'wpn-hivelords-hubris',
+          section: 'weapons',
+          sectionLabel: 'Оружие • Heavy',
+          category: 'heavy',
+          categoryLabel: 'Тяжёлое (Heavy)',
+          name: 'Гордыня Владыки Улья',
+          enName: "Hivelord's Hubris",
+          reqBadge: '100 HVY',
+          reqList: ['100 Heavy Weapon', '60 Strength'],
+          stats: { damage: '36.5', speed: '0.68x', weight: '10', pen: '15%' },
+          obtainmentShort: 'Выпадает с каменных големов Улья (Hive Constructs) в Starswept Valley.',
+          summary: 'Оторванная каменная рука древнего конструкта Улья. Самое медленное, но одно из самых разрушительных оружий в игре — каждый удар сносит огромную долю HP.',
+          obtainmentSteps: [
+            'Отправляйтесь в Starswept Valley (Eastern Luminant) и сражайтесь с големами (Hive Constructs).',
+            'Требует 100 Heavy Weapon и 60 Strength для экипировки (в одноручном хвате персонаж волочит оружие по земле).'
+          ],
+          abilities: [
+            'Критический удар молота: сокрушительный удар сверху с гипербронёй на первую секунду замаха, мгновенно пробивающий блок и опрокидывающий врага.',
+            'Колоссальный базовый урон (36.5 ед. до модификаторов).'
+          ],
+          tips: 'Используйте финты (Feint) и гиперброню, чтобы размениваться ударами в свою пользу — соперник проиграет любой размен по HP.',
+          wikiSlug: "Hivelord's_Hubris",
+          tags: ['heavy', 'greathammer', '100 hvy', '60 str', 'hivelord', 'hubris', 'hive', 'гордыня владыки улья']
+        }
+      ],
+
+      attunements: [
+        {
+          id: 'att-flamecharm',
+          section: 'attunements',
+          sectionLabel: 'Магия • Attunement',
+          subCategory: 'elemental',
+          name: 'Плетение Пламени',
+          enName: 'Flamecharm',
+          reqBadge: 'Базовая стихия',
+          subpaths: ['Azure Flames (40 WLL + 70 FLM)', 'Twisted Puppets (FLM + Shadowcast)'],
+          summary: 'Стихия разрушительного огня и периодического горения (Burn). Позволяет поджигать врагов, лечиться от пламени (Graceful Flame) и взрывать подожжённые цели.',
+          obtainmentSteps: [
+            'Доступно сразу при создании персонажа в стартовом меню.',
+            'Для разблокировки в игре на персонаже без магии: соберите 5 Dying Embers и принесите тренеру пламени в Songseeker Wilds.'
+          ],
+          keyMantras: [
+            'Flame Grab — захват врага с поджогом и отбрасыванием.',
+            'Fire Blade — широкий огненный разрез с высоким уроном.',
+            'Rising Flame — апперкот пламенем, подбрасывающий цель в воздух.',
+            'Graceful Flame — костёр, восстанавливающий здоровье и эфир союзникам.'
+          ],
+          keyTalents: [
+            'Azure Flames (40 WLL + 70 FLM): превращает огонь в лазурный, многократно усиливая урон горения.',
+            'Twisted Puppets (Flamecharm + Shadowcast): заменяет горение на призыв чёрных теневых марионеток, взрывающихся рядом с врагом.',
+            'Emperor Flame: поглощает огонь вокруг вас для усиления следующей атаки.'
+          ],
+          tips: 'Azure Flames — один из сильнейших вариантов для PvE и агрессивного PvP, а Twisted Puppets идеально подходит для гибридных билдов с Тенью.',
+          wikiSlug: 'Flamecharm',
+          tags: ['attunement', 'flamecharm', 'azure flames', 'twisted puppets', 'fire', 'плетение пламени', 'огонь']
+        },
+        {
+          id: 'att-frostdraw',
+          section: 'attunements',
+          sectionLabel: 'Магия • Attunement',
+          subCategory: 'elemental',
+          name: 'Плетение Льда',
+          enName: 'Frostdraw',
+          reqBadge: 'Базовая стихия',
+          subpaths: ['Crystalization (Кристаллизация)', 'Saint Jay (Святой Джей)'],
+          summary: 'Стихия холода и контроля. Замедляет движения и атаки врагов эффектом Chill, создаёт ледяные конструкции и накапливает взрывающиеся кристаллы.',
+          obtainmentSteps: [
+            'Доступно сразу при создании персонажа.',
+            'Для разблокировки в мире: принесите 5 Frigid Prisms тренеру льда (в Minityrsa или у ледяных пещер).'
+          ],
+          keyMantras: [
+            'Ice Lance — быстрый ледяной выпад с большой дальностью.',
+            'Warden\'s Blades — призыв парящих ледяных клинков, атакующих параллельно с вами.',
+            'Ice Smash — сокрушительный удар ледяным молотом по земле.',
+            'Glacial Arc — создание ледяной дорожки/стены для мобильности и защиты.'
+          ],
+          keyTalents: [
+            'Crystalization: заменяет обычное замедление на накопление ледяных кристаллов; при 6 стаках происходит мощный взрыв.',
+            'Saint Jay: усиливает ледяные эффекты, создаёт ледяные шипы и повышает контроль над полем боя.',
+            'Orbital Ice: даёт пассивную физическую броню при использовании ледяных мантр.'
+          ],
+          tips: 'Warden\'s Blades в сочетании с Crystalization позволяют мгновенно набирать 6 кристаллов и взрывать противника в ближнем бою.',
+          wikiSlug: 'Frostdraw',
+          tags: ['attunement', 'frostdraw', 'crystalization', 'saint jay', 'ice', 'плетение льда', 'лёд']
+        },
+        {
+          id: 'att-thundercall',
+          section: 'attunements',
+          sectionLabel: 'Магия • Attunement',
+          subCategory: 'elemental',
+          name: 'Зов Грома',
+          enName: 'Thundercall',
+          reqBadge: 'Базовая стихия',
+          subpaths: ['Surge (Всплеск зарядов)'],
+          summary: 'Стихия молний, высокой скорости каста и контроля. Накладывает шок, оглушает противников или накапливает электрические заряды для разрядного взрыва.',
+          obtainmentSteps: [
+            'Доступно сразу при создании персонажа.',
+            'Для разблокировки в мире: принесите 5 Spark Glands тренеру молний в Summer Isle / Eastern Luminant.'
+          ],
+          keyMantras: [
+            'Lightning Clones — призыв молниеносных клонов, сбивающих таргет врага.',
+            'Grand Javelin — бросок копья молнии с телепортацией к цели при попадании.',
+            'Lightning Stream — непрерывный луч электричества, плавящий стойку.',
+            'Thunder Kick — стремительный удар ногой с разрядом тока.'
+          ],
+          keyTalents: [
+            'Surge Path: убирает базовое микро-оглушение, но каждое попадание накапливает статический заряд; на пике заряда следующий удар наносит огромный взрывной урон.',
+            'Static Fakeout: позволяет отменять каст мантры с мгновенным рывком.',
+            'Voltaic Striker: электризует оружие после применения мантр.'
+          ],
+          tips: 'Подпуть Surge — выбор номер один для дуэлянтов, так как противник не может легко вырваться из-под постоянного давления разрядами.',
+          wikiSlug: 'Thundercall',
+          tags: ['attunement', 'thundercall', 'surge', 'lightning', 'зов грома', 'молния']
+        },
+        {
+          id: 'att-galebreathe',
+          section: 'attunements',
+          sectionLabel: 'Магия • Attunement',
+          subCategory: 'elemental',
+          name: 'Дыхание Ветра',
+          enName: 'Galebreathe',
+          reqBadge: 'Базовая стихия',
+          subpaths: ['Specter (Призрачный путь)'],
+          summary: 'Стихия ураганной мобильности, комбо-цепочек и удушения (Suffocate — запрет на использование мантр врагом).',
+          obtainmentSteps: [
+            'Доступно сразу при создании персонажа.',
+            'Для разблокировки в мире: принесите 5 Gale Stones тренеру ветра (Friid в Etris / Isle of Vigils).'
+          ],
+          keyMantras: [
+            'Astral Wind — рывок с серией ветряных разрезов.',
+            'Twister Kicks — быстрая воздушная комбинация ударов ногами.',
+            'Wind Gun — сжатый выстрел воздухом с отбрасыванием и удушением.',
+            'Gale Lunge — длинный выпад на потоке ветра для сокращения дистанции.'
+          ],
+          keyTalents: [
+            'Specter Path (Призрак): при уклонении и применении мантр создаёт призрачных фантомов, наносящих дополнительный урон и дающих невидимость.',
+            'Silencer\'s Blade: атаки по задушенному (Suffocated) врагу продлевают запрет на магию.',
+            'World Without Song: полностью лишает противника возможности кастовать мантры на несколько секунд.'
+          ],
+          tips: 'Galebreathe обладает лучшей мобильностью в игре, позволяя навязывать свой темп боя в любой точке карты.',
+          wikiSlug: 'Galebreathe',
+          tags: ['attunement', 'galebreathe', 'specter', 'wind', 'дыхание ветра', 'ветер']
+        },
+        {
+          id: 'att-shadowcast',
+          section: 'attunements',
+          sectionLabel: 'Магия • Secret Attunement',
+          subCategory: 'special',
+          name: 'Плетение Теней',
+          enName: 'Shadowcast',
+          reqBadge: '5 Umbral Obsidian • The Depths',
+          subpaths: ['Twisted Puppets (гибрид с Flamecharm)'],
+          summary: 'Запретная магия Глубин. Вытягивает Эфир из противников при каждом попадании, лишая их возможности отвечать мантрами, и погружает поле боя во тьму.',
+          obtainmentSteps: [
+            'Погрузитесь в первый слой Глубин (The Depths — Layer 1).',
+            'Добудьте 5 единиц ресурса Umbral Obsidian (выпадает с теневых монстров и из сундуков в Глубинах).',
+            'Найдите скрытого NPC-наставника Shadowcast в руинах Celtor Wastes (внутри одного из затопленных зданий) и передайте ему 5 Umbral Obsidian.'
+          ],
+          keyMantras: [
+            'Shadow Gun — стремительный луч тьмы, ворующий Эфир.',
+            'Eclipse Kick — удар с теневым взрывом по площади.',
+            'Dark Rift — уход в теневое измерение с неуязвимостью и выходом за спиной врага.',
+            'Clutching Shadow — притягивание противника теневыми щупальцами.'
+          ],
+          keyTalents: [
+            'Dark God: усиливает вытягивание Эфира и даёт бонусы при полном запасе теневой энергии.',
+            'Singularity: стягивает врагов к центру ваших теневых атак.',
+            'Shadow Overdrive: ускоряет восстановление способностей при поглощении чужого Эфира.'
+          ],
+          tips: 'После однократной разблокировки на аккаунте Shadowcast становится доступен в меню создания любого нового персонажа.',
+          wikiSlug: 'Shadowcast',
+          tags: ['attunement', 'shadowcast', 'umbral obsidian', 'depths', 'плетение теней', 'тень']
+        },
+        {
+          id: 'att-ironsing',
+          section: 'attunements',
+          sectionLabel: 'Магия • Secret Attunement',
+          subCategory: 'special',
+          name: 'Пение Железа',
+          enName: 'Ironsing',
+          reqBadge: 'Квест Adar • Miner\'s Landing',
+          subpaths: ['Scrapsinger (Магнитный металлолом)'],
+          summary: 'Стихия металла и магнетизма. Во время боя в тело врага вонзаются металлические стержни (Metal Rods), которые затем притягиваются, взрываются или замедляют цель.',
+          obtainmentSteps: [
+            'Отправляйтесь в локацию Miner\'s Landing в Eastern Luminant.',
+            'Найдите NPC по имени Adar (кузнец/инженер Ignition Union) и возьмите задание на сбор редких образцов руды/слитков (Pure Ore / Pluripotent Alloy).',
+            'Сдайте собранные материалы Adar, чтобы выпить эликсир и пробудить Пение Железа.'
+          ],
+          keyMantras: [
+            'Iron Hug — захват противника металлическими тисками с нанесением стержней.',
+            'Metal Rain — обстрел градом железных пик с воздуха.',
+            'Oxidation — коррозия брони врага, снижающая его физическую защиту.',
+            'Iron Slam — сокрушительный удар гигантским металлическим молотом.'
+          ],
+          keyTalents: [
+            'Metal Rods: каждые несколько попаданий оставляют в противнике железные стержни.',
+            'Scrapsinger: позволяет притягивать врага со стержнями к себе или отбрасывать его магнитным импульсом.',
+            'Alloyed Armor: временно повышает собственную броню за счёт собранного металла.'
+          ],
+          tips: 'Ironsing разрушает физическую броню врага быстрее любой другой магии — смертельно опасен против тяжёлых танков.',
+          wikiSlug: 'Ironsing',
+          tags: ['attunement', 'ironsing', 'adar', 'miners landing', 'metal rods', 'пение железа', 'металл']
+        },
+        {
+          id: 'att-bloodrend',
+          section: 'attunements',
+          sectionLabel: 'Магия • Secret Attunement',
+          subCategory: 'special',
+          name: 'Разрыв Крови',
+          enName: 'Bloodrend',
+          reqBadge: 'Квест Layer 2 / Vyrelda (3 Heartstars)',
+          subpaths: ['Blood Poison & Blood Drain'],
+          summary: 'Тёмное искусство манипуляции собственной и чужой кровью. Накладывает «Кровавый яд» (Blood Poison) и истощает запас крови врага, усиливая мага по мере затягивания боя.',
+          obtainmentSteps: [
+            'Первичная разблокировка: отправляйтесь во второй слой Глубин (Layer 2), победите босса Chaser и выполните ритуал в святилище Крови.',
+            'Альтернативный путь (после открытия на аккаунте): найдите тренера Vyrelda в церкви над Songseeker Wilds, победите 3 Ministry Bloodrender и принесите ей 3 Heartstars для создания фиала крови.'
+          ],
+          keyMantras: [
+            'Crucifixion — создание кровавого креста, отбрасывающего и опрокидывающего врага.',
+            'Scarlet Cyclone — кровавый вихрь, разрезающий цели на средней дистанции.',
+            'Razor Blitz — серия стремительных кровавых выпадов.',
+            'Sanguine Siphon — выкачивание крови врага для восстановления собственного здоровья.'
+          ],
+          keyTalents: [
+            'Blood Poison: отравляет кровь цели, нанося периодический урон и ослабляя регенерацию.',
+            'Blood Drain: снижает шкалу крови оппонента, вызывая у него головокружение и штрафы к выносливости.',
+            'Hemophilia: усиливает все эффекты кровотечения по заражённым врагам.'
+          ],
+          tips: 'Чем дольше длится дуэль, тем сильнее становится Bloodrender за счёт накопления стаков Blood Poison.',
+          wikiSlug: 'Bloodrend',
+          tags: ['attunement', 'bloodrend', 'layer 2', 'chaser', 'vyrelda', 'heartstar', 'разрыв крови', 'кровь']
+        },
+        {
+          id: 'att-attunementless',
+          section: 'attunements',
+          sectionLabel: 'Путь • Без магии',
+          subCategory: 'special',
+          name: 'Без магии (Чистая сталь)',
+          enName: 'Attunementless',
+          reqBadge: '0 Магии • Фокус на статах',
+          subpaths: ['Pure Physical / Weapon Mastery'],
+          summary: 'Отказ от стихийной магии в пользу максимальной прокачки базовых характеристик (90 FTD, 90 STR, 60 AGL) и разрушительных физических мантр.',
+          obtainmentSteps: [
+            'Выберите опцию «Attunementless» в меню создания персонажа (не выбирая ни одной стихии).',
+            'Освободившиеся 80–100 очков инвестиций вкладываются напрямую в здоровье, урон оружия и защитные таланты.'
+          ],
+          keyMantras: [
+            'Strong Left — сокрушительный удар кулаком с огромным отбрасыванием и пробитием блока.',
+            'Rapid Punches — серия быстрых ударов, набивающая урон по стойке.',
+            'Exhaustion Strike — удар, истощающий противника и наказывающий за промах.',
+            'Shoulder Bash — таран плечом для мгновенного сближения.'
+          ],
+          keyTalents: [
+            'Reinforced Armor (90 FTD) + Million Ton Piercer (90 STR): невероятная живучесть и игнорирование защиты врага.',
+            'Увеличенный шанс выпадения редких физических и оружейных карт при повышении уровня.',
+            'Идеальная синергия с клятвой Silentheart или Bladeharper.'
+          ],
+          tips: 'Самый надёжный выбор для новичков и ветеранов PvP: меньше визуального шума, огромный запас HP и максимальный урон с руки.',
+          wikiSlug: 'Attunement',
+          tags: ['attunementless', 'physical', 'strong left', 'no magic', 'без магии']
+        }
+      ],
+
+      oaths: [
+        {
+          id: 'oath-oathless',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Утилити',
+          role: 'utility',
+          roleLabel: 'Утилити / Саппорт',
+          name: 'Без Клятвы',
+          enName: 'Oathless',
+          reqBadge: 'Без требований (0 статов)',
+          reqList: ['Никаких требований по характеристикам'],
+          slotsBonus: '+2 Wildcard Mantra Slots, +10 HP, +10% сопротивления урону от Клятв',
+          summary: 'Клятва полной свободы от чужих обетов. Даёт два универсальных слота под любые мантры, бонус к здоровью и защиту от способностей других Клятв.',
+          obtainmentSteps: [
+            'Найдите одного из наставников Oathless (например, в замке Etris, в Fort Merit или в Miner\'s Landing).',
+            'Поговорите с NPC и подтвердите, что не желаете связывать себя никакими обетами.'
+          ],
+          abilities: [
+            'Пассивный талант Oathless: +10% сопротивления урону от всех Oath-мантр врагов.',
+            '+2 универсальных слота Wildcard для любых мантр вашего билда и +10 базового HP.'
+          ],
+          tips: 'Лучший выбор для билдов, которым не хватает 2 слотов под мантры или которые упираются в жёсткий лимит характеристик.',
+          wikiSlug: 'Oathless',
+          tags: ['oath', 'utility', 'oathless', 'wildcard', 'без клятвы']
+        },
+        {
+          id: 'oath-blindseer',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Утилити / Саппорт',
+          role: 'utility',
+          roleLabel: 'Утилити / Саппорт',
+          name: 'Слепой Провидец',
+          enName: 'Blindseer',
+          reqBadge: '40 WLL + Blind Flaw',
+          reqList: ['40 Willpower', 'Изъян Blind (или талант Blinded)', 'Таланты Mental Fortress'],
+          slotsBonus: '+2 Mantra Slots, +5% PEN, +Sanity',
+          summary: 'Клятва духовного прозрения через отказ от обычного зрения. Наделяет способностью снимать безумие с союзников, видеть сквозь иллюзии и обрушивать ментальные лучи.',
+          obtainmentSteps: [
+            'Создайте персонажа с изъяном Blind или получите его в игре, прокачайте 40 Willpower и возьмите таланты ветки Mental Fortress (Breathing Exercise, Conquer Your Fears, Disbelief).',
+            'Отправляйтесь в The Depths в локацию Temple of the Forgotten Flame и прочтите надписи на стене.',
+            'Для прогрессии клятвы помогите 4 игрокам без клятвы пройти их испытание в Глубинах (Depths Trial).'
+          ],
+          abilities: [
+            'Sightless Beam — мощный ментальный луч из глаз, наносящий урон и пробивающий защиту.',
+            'Tranquil Circle — аура спокойствия, восстанавливающая Рассудок (Sanity) и снимающая дебаффы с союзников.',
+            'Mindsoothe — мгновенное исцеление рассудка союзника.'
+          ],
+          tips: 'Незаменимый саппорт для походов в Layer 2, Diluvian Mechanism и фарма Глубин.',
+          wikiSlug: 'Blindseer',
+          tags: ['oath', 'utility', 'support', 'blindseer', '40 wll', 'depths', 'слепой провидец']
+        },
+        {
+          id: 'oath-visionshaper',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Боевые',
+          role: 'combat',
+          roleLabel: 'Боевые / Иллюзии',
+          name: 'Творец Иллюзий',
+          enName: 'Visionshaper',
+          reqBadge: '50 CHA + Dark Feather',
+          reqList: ['50 Charisma', 'Void Feather (перо Совы / Voidwalker)'],
+          slotsBonus: '+2 Combat Mantra Slots',
+          summary: 'Клятва мастеров миражей и теневых двойников. Позволяет создавать автономных клонов, заманивать врага в иллюзорную арену и сбивать фокус в дуэлях.',
+          obtainmentSteps: [
+            'Прокачайте 50 Charisma и добудьте Void Feather (выпадает при победе над гигантской Совой — Nest of the Owl).',
+            'Найдите тайного наставника Aelita в лесах Etrean Luminant (появляется ночью/в тумане) или в скрытом святилище.',
+            'Пройдите испытание иллюзий и принесите клятву.'
+          ],
+          abilities: [
+            'Illusory Servants — призыв теневых клонов, атакующих цель вашими приёмами.',
+            'Illusory Realm — переносит вас и противника в замкнутое измерение иллюзий 1 на 1.',
+            'Illusory Counter — контр-приём, при срабатывании которого вы исчезаете и оставляете взрывающегося клона.'
+          ],
+          tips: 'Крайне силён в PvP 1v1 и ганках: клоны путают тайминги парирования и перехватывают вражеские комбо.',
+          wikiSlug: 'Visionshaper',
+          tags: ['oath', 'combat', 'visionshaper', '50 cha', 'illusions', 'творец иллюзий']
+        },
+        {
+          id: 'oath-contractor',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Боевые',
+          role: 'combat',
+          roleLabel: 'Боевые / Контроль',
+          name: 'Контрактор',
+          enName: 'Contractor',
+          reqBadge: 'Репутация Ministry + Lord Regent',
+          reqList: ['Хорошая репутация у The Ministry', 'Доступ к трону Lord Regent в Etris', '4 открытых алтаря в Layer 1'],
+          slotsBonus: '+2 Combat Mantra Slots, +Ether',
+          summary: 'Тёмный пакт с Лордом-Регентом и Министерством. Даёт телекинетические нити, притягивающие врагов, подавляющие их мантры и отправляющие поверженных в Layer 2.',
+          obtainmentSteps: [
+            'Поднимите репутацию у фракции The Ministry и выполните цепочку заданий для аудиенции у Lord Regent в дворце Etris.',
+            'Взаимодействуйте с 4 алтарями Министерства в первом слое Глубин (Layer 1) и вернитесь к Лорду-Регенту.',
+            'Для прокачки клятвы казните (Grip) игроков с Клятвами в Layer 1 Глубин (отправляя их в Layer 2).'
+          ],
+          abilities: [
+            'Judgement — захват противника нитями с неизбежным ударом сверху и удушением.',
+            'Lord\'s Slice — дальний телекинетический разрез по прямой линии.',
+            'Equalizer — контр-способность, отражающая атаку и связывающая агрессора нитями.'
+          ],
+          tips: 'Одна из самых грозных PvP-клятв: Judgement наказывает любое неосторожное уклонение или промах противника.',
+          wikiSlug: 'Contractor',
+          tags: ['oath', 'combat', 'contractor', 'lord regent', 'ministry', 'контрактор']
+        },
+        {
+          id: 'oath-dawnwalker',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Боевые',
+          role: 'combat',
+          roleLabel: 'Боевые / Свет',
+          name: 'Идущий на Рассвете',
+          enName: 'Dawnwalker',
+          reqBadge: '30 Kyrsan Medallions • Layer 2',
+          reqList: ['Без требований к статам', '30 Kyrsan Medallions (75 для полной прокачки)', 'Победа над Chaser / зачистка New Kyrsa'],
+          slotsBonus: '+2 Combat Mantra Slots, Световой нимб',
+          summary: 'Элитная клятва чистого Сияния, получаемая в глубинах второго слоя у Klaris. Наделяет ослепительными световыми атаками, иммунитетом к дебаффам и взрывным уроном.',
+          obtainmentSteps: [
+            'Отправляйтесь во второй слой Глубин (Layer 2) и фармите валюту Kyrsan Medallions (с сундуков New Kyrsa и боссов Chaser / Scion of Ethiron).',
+            'Поговорите с Klaris Llfiend в Castle Light (или в святилище) и отдайте 30 медальонов за получение Клятвы.',
+            'Вложите ещё 45 медальонов (по 15 за этап, итого 75), чтобы открыть все мантры и таланты.'
+          ],
+          abilities: [
+            'Radiant Kick — мгновенный удар ногой со скоростью света с минимальным восстановлением.',
+            'Blinding Dawn — вращающийся вихрь световых лучей по площади.',
+            'Radiant Dawn + Luminous Flash — непарируемый удар света и пассивное усиление атак до 1.75x урона.'
+          ],
+          tips: 'Универсальная эндгейм-клятва: не требует очков характеристик и одинаково смертоносна в PvP и PvE.',
+          wikiSlug: 'Dawnwalker',
+          tags: ['oath', 'combat', 'dawnwalker', 'layer 2', 'kyrsan medallions', 'klaris', 'идущий на рассвете']
+        },
+        {
+          id: 'oath-starkindred',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Боевые',
+          role: 'combat',
+          roleLabel: 'Боевые / Воздух',
+          name: 'Звёзднорождённый',
+          enName: 'Starkindred',
+          reqBadge: '40 STR + Dark Feather',
+          reqList: ['40 Strength', 'Победа над Samael / испытание звёздных колец'],
+          slotsBonus: '+2 Combat Mantra Slots, Крылья света',
+          summary: 'Клятва небесных воинов, дарующая белоснежные крылья за спиной, парящие комбо-атаки и обрушивающие звёздные удары с высоты.',
+          obtainmentSteps: [
+            'Прокачайте Strength минимум до 40 единиц.',
+            'Найдите святилище Samael в небесных руинах / горных пиках и принесите клятву.',
+            'Для полной прокачки соберите светящиеся звёздные кольца (Star Rings), разбросанные на высоких точках обоих Луминантов.'
+          ],
+          abilities: [
+            'Ascension — взлёт в воздух с серией рубящих ударов крыльями и клинком.',
+            'Sinister Halo — бросок вращающегося светового нимба, возвращающегося назад.',
+            'Celestial Assault — стремительное пикирование с неба с взрывом по области.'
+          ],
+          tips: 'Прекрасно дополняет тяжёлое и среднее оружие, давая вертикальную мобильность и безопасные входы в бой.',
+          wikiSlug: 'Starkindred',
+          tags: ['oath', 'combat', 'starkindred', '40 str', 'wings', 'звёзднорождённый']
+        },
+        {
+          id: 'oath-jetstriker',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Боевые / Мобильность',
+          role: 'combat',
+          roleLabel: 'Боевые / Мобильность',
+          name: 'Реактивный Боец',
+          enName: 'Jetstriker',
+          reqBadge: '50 AGL',
+          reqList: ['50 Agility', 'Гонка с Alirian (Etrean / Eastern Luminant)'],
+          slotsBonus: '+2 Combat Mantra Slots, +Скорость бега',
+          summary: 'Клятва сверхзвуковой скорости и инерции. Позволяет бегать по стенам и воде, ускоряться в бою (Momentum) и наносить молниеносные удары в рывке.',
+          obtainmentSteps: [
+            'Прокачайте Agility минимум до 50 единиц.',
+            'Найдите тренера Alirian (на вершинах в Minityrsa или в Eastern Luminant) и выиграйте забег по контрольным точкам.',
+            'Повторите забеги на разных локациях для разблокировки всех талантов скорости.'
+          ],
+          abilities: [
+            'Jet Kick — длинный реактивный удар ногой в прыжке с высоким отбрасыванием.',
+            'Stratos Step — мгновенный телепортирующий рывок в сторону цели.',
+            'Пассивный Momentum: максимальная скорость спринта, бег по воде и усиленный урон с разбега.'
+          ],
+          tips: 'Абсолютный фаворит для ганков и кайтинга: от Jetstriker практически невозможно убежать.',
+          wikiSlug: 'Jetstriker',
+          tags: ['oath', 'combat', 'jetstriker', '50 agl', 'speed', 'реактивный боец']
+        },
+        {
+          id: 'oath-arcwarder',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Боевые',
+          role: 'combat',
+          roleLabel: 'Боевые / Броня',
+          name: 'Хранитель Дуги',
+          enName: 'Arcwarder',
+          reqBadge: '20 FLM + 20 THD + 20 FTD',
+          reqList: ['20 Flamecharm', '20 Thundercall', '20 Fortitude', 'Победа над Chaser / Ethiron для прокачки'],
+          slotsBonus: '+2 Combat Mantra Slots, Силовой экзо-костюм',
+          summary: 'Технологическая клятва Союза Зажигания (Ignition Union). Позволяет призывать энергетический силовой доспех (Arc Suit), сочетающий силу Огня и Молнии.',
+          obtainmentSteps: [
+            'Вложите по 20 очков в Flamecharm, Thundercall и Fortitude.',
+            'Отправляйтесь в глубинную базу Ignition Union (в Layer 2 / Saramaed Summit) и поговорите с командиром Delta.',
+            'Для улучшения костюма побеждайте боссов Chaser или Scion of Ethiron.'
+          ],
+          abilities: [
+            'Arc Suit — активация энергетического экзоскелета, повышающего защиту, скорость и изменяющего приёмы.',
+            'Arc Wave — выпуск дуговой энергетической волны пламени и молнии.',
+            'Arc Beam — мощный концентрированный лазерный луч из перчатки костюма.'
+          ],
+          tips: 'Отличный выбор для гибридных билдов Огонь + Молния, желающих получить встроенную броню и мощный контроль.',
+          wikiSlug: 'Arcwarder',
+          tags: ['oath', 'combat', 'arcwarder', '20 flm', '20 thd', '20 ftd', 'ignition union', 'хранитель дуги']
+        },
+        {
+          id: 'oath-silentheart',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Боевые',
+          role: 'combat',
+          roleLabel: 'Боевые / Без магии',
+          name: 'Тихое Сердце',
+          enName: 'Silentheart',
+          reqBadge: '40 STR + 40 AGL/CHA + 75 WPN (0 Магии)',
+          reqList: ['0 очков в любой магии (Attunementless)', '40 Strength', '40 Agility или 40 Charisma', '75 в любой оружейной характеристике'],
+          slotsBonus: 'Запрет на Мантры • Уникальные стойки и приёмы оружия',
+          summary: 'Клятва полного отречения от Песни (The Song). Персонаж навсегда теряет возможность использовать мантры, но взамен получает сверхчеловеческую физическую мощь, 25% сопротивления магии и смертоносные приёмы клинка.',
+          obtainmentSteps: [
+            'Убедитесь, что у персонажа полностью отсутствует любая магия (Attunementless), а статы соответствуют требованиям (40 STR + 40 AGL/CHA + 75 WPN).',
+            'Найдите призрачного воина Dreadstar в святилище у моря (возле кораблекрушений) и примите клятву мести против Песни.',
+            'Для открытия всех приёмов побеждайте тренеров стихий по всему миру.'
+          ],
+          abilities: [
+            'Mani Katti — мгновенный рывок с серией невидимых разрезов.',
+            'Ankle Cutter / Rising Star — специальные физические приёмы, активируемые комбинациями клавиш (R / C / подкат) без траты Эфира.',
+            'Пассивное сопротивление урону от мантр и возможность мгновенно переключать оружие прямо в бою.'
+          ],
+          tips: 'Король чистого фехтования: не зависит от Эфира, не боится Shadowcast и выносит огромным базовым уроном.',
+          wikiSlug: 'Silentheart',
+          tags: ['oath', 'combat', 'silentheart', 'attunementless', '40 str', '75 wpn', 'тихое сердце']
+        },
+        {
+          id: 'oath-linkstrider',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Утилити / Саппорт',
+          role: 'utility',
+          roleLabel: 'Утилити / Саппорт',
+          name: 'Странник Связей',
+          enName: 'Linkstrider',
+          reqBadge: 'Жертва 4 игроков с Клятвами',
+          reqList: ['Без требований к статам', 'Принести в жертву 4 игроков с разными Клятвами у алтаря'],
+          slotsBonus: '+2 Support Mantra Slots, Энергетические нити связи',
+          summary: 'Редкая командная клятва, соединяющая союзников энергетическими нитями. Позволяет перераспределять HP и Эфир в отряде и телепортироваться к связанным напарникам.',
+          obtainmentSteps: [
+            'Найдите скрытый алтарь энтропии в горах/руинах Eastern Luminant (Entropy Catalyst).',
+            'Приведите или нокаутируйте 4 игроков, обладающих различными Клятвами, на круге ритуала (можно выполнить с помощью друзей).',
+            'После завершения ритуала вы получите печать Linkstrider.'
+          ],
+          abilities: [
+            'Symbiotic Link — связывает вас с союзником, деля исцеление и восстановление Эфира.',
+            'Parasitic Leech — привязывает врага, вытягивая его жизненные силы и передавая вам.',
+            'Wormhole — мгновенная телепортация к связанному союзнику или врагу.'
+          ],
+          tips: 'Лучший саппорт для гильдейских войн (Guild Wars) и сложных рейдов в Layer 2.',
+          wikiSlug: 'Linkstrider',
+          tags: ['oath', 'utility', 'support', 'linkstrider', 'team', 'странник связей']
+        },
+        {
+          id: 'oath-saltchemist',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Утилити / Алхимия',
+          role: 'utility',
+          roleLabel: 'Утилити / Саппорт',
+          name: 'Алхимик Солей',
+          enName: 'Saltchemist',
+          reqBadge: '75 INT + Квест Ciea',
+          reqList: ['75 Intelligence', 'Выполнить алхимический квест Ciea', 'Квест Adrofalis в Boatman\'s Watch'],
+          slotsBonus: '3 слота бесконечных зелий (Autobrew Distillery)',
+          summary: 'Единственная клятва, требующая 75 Интеллекта. Превращает персонажа в боевого алхимика с тремя бесконечными перезаряжаемыми зельями и инверсией эффектов.',
+          obtainmentSteps: [
+            'Прокачайте Intelligence до 75 и приготовьте хотя бы одно зелье для Ciea.',
+            'Отправляйтесь в тайную библиотеку внутри разрушенной башни на Boatman\'s Watch и поговорите с Adrofalis.',
+            'Соберите 3 ингредиента: Celestial Ichor (кровь распятого Целестиала в подвале Derelict Highchurch), Stardust (Starfield Grove) и Pristine/Scarlet Lotus (Entropy Catalyst).'
+          ],
+          abilities: [
+            'Distillery (3 слота Autobrew): бесконечные зелья в инвентаре с перезарядкой — можно пить самому или бросать во врагов/союзников.',
+            'Biotic Salts & Antithetic Salts: позволяют инвертировать эффекты зелий и делать так, чтобы баффы не действовали на врагов.',
+            'Lethal Injection — боевой выпад, мгновенно впрыскивающий все 3 заряженных зелья в цель.'
+          ],
+          tips: 'Позволяет носить бесконечные банки на мгновенное лечение, скорость и яд без необходимости постоянно варить ингредиенты.',
+          wikiSlug: 'Saltchemist',
+          tags: ['oath', 'utility', 'support', 'saltchemist', '75 int', 'alchemy', 'potions', 'алхимик солей']
+        },
+        {
+          id: 'oath-bladeharper',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Боевые',
+          role: 'combat',
+          roleLabel: 'Боевые / Мастер клинка',
+          name: 'Арфист Клинков',
+          enName: 'Bladeharper',
+          reqBadge: '75 MED (или 90 WPN) + 25 STR/AGL',
+          reqList: ['75 Medium Weapon ИЛИ сумма 90 в оружейных статах', '25 Strength или 25 Agility', 'Оружие в руках (не кулаки)'],
+          slotsBonus: '+3 Combat Mantra Slots, +5% PEN',
+          summary: 'Клятва абсолютного единения с клинком. Даёт сразу 3 боевых слота мантр, призрачные рывки (Lithe Step) и состояние «Истинной Силы» (True Strength) после серии безответных ударов.',
+          obtainmentSteps: [
+            'Выполните требования (75 MED или 90 суммарно в LHT/MED/HVY + 25 STR/AGL) и возьмите в руки любое оружие (кроме кулаков).',
+            'Взаимодействуйте с одной из Небесных Статуй (Sky Statues), разбросанных по Луминантам.',
+            'Победите своё зеркальное отражение (Mind\'s Reflection — точную копию вашего билда) 3 раза для полной прокачки.'
+          ],
+          abilities: [
+            'Lithe Step — при отмене переката во время бега вы мгновенно исчезаете и совершаете сверхбыстрый рывок.',
+            'Untouchable & Reveal (True Strength): после 5 попаданий без получения урона активируется состояние Истинной Силы, усиливающее все апперкоты и приёмы клятвы.',
+            'Palm Strike & Decimate — стремительный пробивающий удар ладонью и рассекающий шквал клинка.'
+          ],
+          tips: 'Перед боем с зеркальным двойником снимите лишние мантры через святилища, так как бот использует весь ваш арсенал!',
+          wikiSlug: 'Oath:_Bladeharper',
+          tags: ['oath', 'combat', 'bladeharper', '75 med', '90 wpn', 'sky statue', 'арфист клинков']
+        },
+        {
+          id: 'oath-fadetrimmer',
+          section: 'oaths',
+          sectionLabel: 'Клятва • Утилити / Фан',
+          role: 'utility',
+          roleLabel: 'Утилити / Саппорт',
+          name: 'Брадобрей Теней',
+          enName: 'Fadetrimmer',
+          reqBadge: 'Без требований (10 Scissors)',
+          reqList: ['Без требований к статам', 'Найти тренера в подвале Etris / Lower Erisia'],
+          slotsBonus: '+2 Support Mantra Slots, Ножницы стилиста',
+          summary: 'Эксцентричная клятва мастеров ножниц. Позволяет менять причёски игрокам прямо в бою, ослеплять врагов остриженными волосами и наносить быстрые режущие удары.',
+          obtainmentSteps: [
+            'Найдите скрытого парикмахера в запертой комнате в Lower Erisia (внутри бандитского лагеря/руин) или в подвале.',
+            'Поговорите с мастером, получите ножницы и примите клятву.',
+            'Для прокачки меняйте причёски другим игрокам (10 раз).'
+          ],
+          abilities: [
+            'Precision Cuts — быстрая серия режущих выпадов гигантскими ножницами.',
+            'Close Shave — уклонение с мгновенной контратакой и изменением причёски цели.',
+            'Hair Spray — распыление лака, ослепляющего и замедляющего противников.'
+          ],
+          tips: 'Недооценённая клятва с отличными анимациями и 2 бесплатными слотами поддержки без единого требования к характеристикам.',
+          wikiSlug: 'Fadetrimmer',
+          tags: ['oath', 'utility', 'fadetrimmer', 'scissors', 'брадобрей']
+        }
+      ],
+
+      bosses: [
+        {
+          id: 'boss-duke-erisia',
+          section: 'bosses-races',
+          sectionLabel: 'Босс • Etrean Luminant',
+          name: 'Герцог Эризия',
+          enName: 'Duke Ishamon Erisia',
+          location: 'Lord\'s Grove (Upper Erisia)',
+          recPower: 'Power 12–16',
+          keyLoot: 'Curved Blade of Winds, Pluripotent Alloy, Smith\'s Alloy, Gale Stone, Idol of Yun\'Shul',
+          hp: '15 000 HP + 5 000–10 000 Щит',
+          summary: 'Владелец поместья в Эризии, повелевающий мощнейшей магией Ветра (Galebreathe) и каменными големами. Бой состоит из двух фаз: пробитие ветряного щита и дуэль в ближнем бою.',
+          obtainmentSteps: [
+            'Пройдите в Lord\'s Grove на вершине Upper Erisia (потребуется ключ от поместья или выполнение квеста Kennith в Etris).',
+            'Спуститесь в лабораторию под особняком и войдите в тронный зал Герцога.'
+          ],
+          abilities: [
+            'Фаза 1: Герцог защищён ветряным барьером и призывает миньонов — используйте тяжёлое оружие или мантры с высоким уроном по стойке.',
+            'Фаза 2: После слома щита переходит в рукопашный бой, использует Gale Stomp, Aero Spear и контратакующий ветряной купол (не бейте в щит!).'
+          ],
+          tips: 'Лучший босс для прокачки Резонанса (Bell Progress) и фарма сплавов на среднем этапе игры.',
+          wikiSlug: 'Duke_Ishamon_Erisia',
+          tags: ['boss', 'duke erisia', 'erisia', 'curved blade', 'alloy', 'герцог эризия']
+        },
+        {
+          id: 'boss-ferryman',
+          section: 'bosses-races',
+          sectionLabel: 'Босс • Eastern Luminant',
+          name: 'Паромщик',
+          enName: 'The Ferryman',
+          location: 'Boatman\'s Watch',
+          recPower: 'Power 14–18',
+          keyLoot: 'Stormseye, Krulian Knife, Abyssal / Deep Gems, Knowledge, Coats',
+          hp: '15 000 HP',
+          summary: 'Таинственный жнец душ с косой и магией Thundercall. Сражается в туманной долине на острове Boatman\'s Watch, телепортируясь по арене и призывая штормовые клоны.',
+          obtainmentSteps: [
+            'Отправляйтесь на туманный остров Boatman\'s Watch в Eastern Luminant.',
+            'Зажгите 3 костра в руинах на вершине холма, чтобы призвать Паромщика.'
+          ],
+          abilities: [
+            'Телепортация со сдвоенным ударом косой (парируйте оба взмаха подряд).',
+            'Фаза 2: призывает клонов молний и атакует серией Grand Javelin с неба.'
+          ],
+          tips: 'Во время его телепортации в небо просто бегите по кругу — все молнии ударят позади вас, открывая окно для контратаки.',
+          wikiSlug: 'The_Ferryman',
+          tags: ['boss', 'ferryman', 'boatmans watch', 'stormseye', 'thundercall', 'паромщик']
+        },
+        {
+          id: 'boss-primadon',
+          section: 'bosses-races',
+          sectionLabel: 'Босс • Мировой титан',
+          name: 'Примадон',
+          enName: 'Primadon, Titan of the East',
+          location: 'Monkey\'s Paw (Eastern Luminant)',
+          recPower: 'Power 15–20',
+          keyLoot: 'Golden Swordfish, Pluripotent Alloy, Enchanted Gear, Bell Progress',
+          hp: '25 000 HP',
+          summary: 'Гигантский примат-титан размером с гору. Наносит колоссальный урон по площади и требует чёткого парирования топотов и бросков валунов.',
+          obtainmentSteps: [
+            'Приплывите на остров Monkey\'s Paw на юге Eastern Luminant.',
+            'Примадон патрулирует центральную арену острова и возрождается каждые несколько минут.'
+          ],
+          abilities: [
+            'Тройной топок по земле: создаёт ударные волны — парируйте каждый удар в ритм.',
+            'Бросок гигантского валуна: можно отбить обратно в босса идеальным парированием!'
+          ],
+          tips: 'Держитесь рядом с его ногами и парируйте удары руками; отбегайте только при анимации прыжка.',
+          wikiSlug: 'Primadon',
+          tags: ['boss', 'primadon', 'monkeys paw', 'titan', 'примадон']
+        },
+        {
+          id: 'boss-kaido',
+          section: 'bosses-races',
+          sectionLabel: 'Босс • Морской змей',
+          name: 'Кайдо (Ужасный Змей)',
+          enName: 'Kaido, The Dread Serpent',
+          location: 'Voidsea (Граница Восточного Луминанта)',
+          recPower: 'Power 15–20',
+          keyLoot: 'Murmur: Ardour (разблокировка), Frozen Pinion, Enchanted Items',
+          hp: '25 000 HP',
+          summary: 'Колоссальный морской змей Бездны, плавающий в тёмных водах Voidsea. Победа над ним обязательна для пробуждения мура Ardour.',
+          obtainmentSteps: [
+            'Выплывите на корабле в тёмные воды Voidsea на востоке карты и дождитесь появления гигантского силуэта в воде.',
+            'Выманите змея на ледяной островок или сражайтесь на палубе/льду.'
+          ],
+          abilities: [
+            'Ледяное дыхание (Ice Beam): широкий луч холода — блокируйте или заходите за укрытие.',
+            'Выпрыгивание из воды с ударом хвостом и призыв ледяных шипов.'
+          ],
+          tips: 'После победы обязательно взаимодействуйте с упавшим кристаллом/духом, чтобы получить Murmur: Ardour.',
+          wikiSlug: 'The_Dread_Serpent',
+          tags: ['boss', 'kaido', 'dread serpent', 'ardour', 'murmur', 'voidsea', 'кайдо']
+        },
+        {
+          id: 'boss-chaser',
+          section: 'bosses-races',
+          sectionLabel: 'Босс • Layer 2 (Этаж 1)',
+          name: 'Чейзер, Учёный Багрового Контракта',
+          enName: 'Chaser, Scholar of the Crimson Contract',
+          location: 'The Eternal Gale (Layer 2, Floor 1)',
+          recPower: 'Power 17–20',
+          keyLoot: 'Evanspear Hand Axe, Railblade, Bloodrend Unlock, Kyrsan Medallions, Astral Enchant',
+          hp: '17 500 HP (5 кровавых кувшинов)',
+          summary: 'Безумный алхимик Крови, охраняющий переход в город New Kyrsa во втором слое Глубин. Неуязвим, пока не разбиты 5 кровавых сосудов на арене.',
+          obtainmentSteps: [
+            'Спуститесь в Layer 2 (через Castle Light в Layer 1 или прыгнув в бездну у Deepdrill).',
+            'Пройдите через ледяные каньоны Eternal Gale к обсерватории Чейзера.'
+          ],
+          abilities: [
+            'Механика сосудов: пока целы 5 кровавых кувшинов по периметру арены, урон по Чейзеру не проходит. Разбивайте их между его атаками.',
+            'Кровавые волны и круги по полу: перепрыгивайте волны и уклоняйтесь из красных зон.'
+          ],
+          tips: 'Даёт 15-минутный бафф Light Hook: если вас убьют во время действия крюка, вас безопасно вернёт на поверхность без Wipe!',
+          wikiSlug: 'Chaser,_Scholar_of_the_Crimson_Contract',
+          tags: ['boss', 'chaser', 'layer 2', 'bloodrend', 'evanspear', 'railblade', 'чейзер']
+        },
+        {
+          id: 'boss-scion-of-ethiron',
+          section: 'bosses-races',
+          sectionLabel: 'Босс • Layer 2 (Финал)',
+          name: 'Отродье Этирона',
+          enName: 'Scion of Ethiron',
+          location: 'New Kyrsa, The Sleeping City (Layer 2, Floor 2)',
+          recPower: 'Power 20 (Endgame)',
+          keyLoot: 'Kyrsieger, 30+ Kyrsan Medallions, Sinner\'s Ash, Best Endgame Enchants & Relics',
+          hp: '35 000 HP',
+          summary: 'Аватара спящего утопленного бога Этирона и финальный босс Layer 2. Сражение проходит в разрушающемся городе New Kyrsa с ограниченным временем на побег.',
+          obtainmentSteps: [
+            'После победы над Chaser пройдите в город New Kyrsa и активируйте все генераторы/маяки.',
+            'Войдите в центральный собор пробуждения Этирона.'
+          ],
+          abilities: [
+            'Сбор костяных реликвий (Bones): разрушайте кристаллические кости на арене, чтобы ослабить барьер босса.',
+            'Ультимативный взрыв Этирона (Ethiron\'s Ult): во время зарядки сферы уходите под арки или идеально парируйте волну.'
+          ],
+          tips: 'После победы над боссом у вас есть ровно 2 минуты, чтобы добежать до портала эвакуации — иначе город обрушится (Wipe)!',
+          wikiSlug: 'Scion_of_Ethiron',
+          tags: ['boss', 'scion of ethiron', 'ethiron', 'layer 2', 'new kyrsa', 'medallions', 'отродье этирона']
+        },
+        {
+          id: 'boss-maestro',
+          section: 'bosses-races',
+          sectionLabel: 'Босс • Дуэльный мастер',
+          name: 'Маэстро Эвенгард Рест',
+          enName: 'Maestro Evengarde Rest',
+          location: 'Temple of the Blade (Isle of Vigils)',
+          recPower: 'Power 18–20',
+          keyLoot: 'Purple Cloud (MED), Pale Briar (HVY), Cerulean Thread (LHT), Monastery Cowl, Geta',
+          hp: '16 000 HP',
+          summary: 'Великий Маэстро школы Виджилов и хранитель клинка Tempest Eye. Один из самых быстрых и техничных боссов игры, требующий безупречного парирования.',
+          obtainmentSteps: [
+            'Получите хорошую репутацию у Etrea / Isle of Vigils и победите Duke Erisia.',
+            'Поговорите с Маэстро в храме Isle of Vigils и вызовите его на тренировочный поединок.'
+          ],
+          abilities: [
+            'Молниеносные серии атак катаной с телепортацией и теневыми разрезами.',
+            'При первой победе гарантированно выдаёт уникальное оружие вашего текущего класса (Purple Cloud / Pale Briar / Cerulean Thread).'
+          ],
+          tips: 'Поединок с Маэстро считается спаррингом — поражение не отнимает жизнь и не отправляет в Глубины!',
+          wikiSlug: 'Maestro_Evengarde_Rest',
+          tags: ['boss', 'maestro', 'evengarde rest', 'isle of vigils', 'purple cloud', 'pale briar', 'маэстро']
+        }
+      ],
+
+      aspects: [
+        {
+          id: 'asp-etrean',
+          section: 'bosses-races',
+          sectionLabel: 'Аспект / Раса',
+          name: 'Этреан (Etrean)',
+          enName: 'Etrean',
+          statsBonus: '+2 Agility • +2 Intelligence',
+          passiveName: 'Serpent\'s Resilience',
+          summary: 'Уроженцы Этреанского Луминанта с характерной бледной кожей и чешуйчатыми чертами. Обладают природной устойчивостью к ядам и негативным эффектам.',
+          obtainmentSteps: ['Базовый аспект при создании персонажа (высокий шанс выпадения).'],
+          abilities: [
+            'Бонус характеристик: +2 Agility, +2 Intelligence.',
+            'Пассивная способность: все негативные статус-эффекты (яд, кислота, горение, замедление) спадают на 25% быстрее.'
+          ],
+          tips: 'Универсальный аспект для гибридных и магических билдов, которым важны интеллект и подвижность.',
+          wikiSlug: 'Etrean',
+          tags: ['aspect', 'race', 'etrean', 'agility', 'intelligence', 'раса', 'аспект', 'этреан']
+        },
+        {
+          id: 'asp-adret',
+          section: 'bosses-races',
+          sectionLabel: 'Аспект / Раса',
+          name: 'Адрет (Adret)',
+          enName: 'Adret',
+          statsBonus: '+2 Willpower • +2 Charisma',
+          passiveName: 'Natural Diplomat & Autodidact',
+          summary: 'Синекожий народ с золотыми отметками на лице, известный своей дипломатией и быстрой обучаемостью.',
+          obtainmentSteps: ['Базовый аспект при создании персонажа.'],
+          abilities: [
+            'Бонус характеристик: +2 Willpower, +2 Charisma.',
+            'Пассивная способность: ускоренный прирост репутации у всех фракций и бонусные свободные очки инвестиций (Autodidact) при повышении Power.'
+          ],
+          tips: 'Идеален для быстрой прокачки новых слотов и получения клятв, зависящих от репутации.',
+          wikiSlug: 'Adret',
+          tags: ['aspect', 'race', 'adret', 'willpower', 'charisma', 'раса', 'аспект', 'адрет']
+        },
+        {
+          id: 'asp-canor',
+          section: 'bosses-races',
+          sectionLabel: 'Аспект / Раса',
+          name: 'Канор (Canor)',
+          enName: 'Canor',
+          statsBonus: '+2 Strength • +2 Charisma',
+          passiveName: 'Pack Mentality',
+          summary: 'Гордые воины с львиной/волчьей гривой, славящиеся верностью отряду и силой духа в командных сражениях.',
+          obtainmentSteps: ['Базовый аспект при создании персонажа.'],
+          abilities: [
+            'Бонус характеристик: +2 Strength, +2 Charisma.',
+            'Пассивная способность: снижает случайный урон по союзникам (Friendly Fire) и уменьшает урон, получаемый от членов вашей группы/гильдии в хаотичных боях.'
+          ],
+          tips: 'Лучший выбор для группового PvP и гильдейских сражений.',
+          wikiSlug: 'Canor',
+          tags: ['aspect', 'race', 'canor', 'strength', 'charisma', 'раса', 'аспект', 'канор']
+        },
+        {
+          id: 'asp-felinor',
+          section: 'bosses-races',
+          sectionLabel: 'Аспект / Раса',
+          name: 'Фелинор (Felinor)',
+          enName: 'Felinor',
+          statsBonus: '+2 Agility • +2 Charisma',
+          passiveName: 'Feline Grace',
+          summary: 'Ловкие кошачьи гуманоиды с выдающимися навыками паркура, скрытности и ночного ориентирования.',
+          obtainmentSteps: ['Стандартный аспект при создании персонажа.'],
+          abilities: [
+            'Бонус характеристик: +2 Agility, +2 Charisma.',
+            'Пассивная способность: повышенная скрытность (Stealth), ускоренное карабканье по стенам и повышенная скорость передвижения по деревянным/каменным уступам.'
+          ],
+          tips: 'Отлично подходит для ассасинов, пользователей мура Tacet и клятвы Jetstriker.',
+          wikiSlug: 'Felinor',
+          tags: ['aspect', 'race', 'felinor', 'agility', 'charisma', 'раса', 'аспект', 'фелинор']
+        },
+        {
+          id: 'asp-vesperian',
+          section: 'bosses-races',
+          sectionLabel: 'Аспект / Раса',
+          name: 'Веспериан (Vesperian)',
+          enName: 'Vesperian',
+          statsBonus: '+2 Fortitude • +2 Willpower',
+          passiveName: 'Chitinous Armor',
+          summary: 'Загадочный народ в природных хитиновых масках, обладающий врождённой броней и высокой стойкостью.',
+          obtainmentSteps: ['Редкий аспект при создании персонажа.'],
+          abilities: [
+            'Бонус характеристик: +2 Fortitude, +2 Willpower.',
+            'Пассивная способность: природный хитиновый панцирь, дающий постоянное снижение входящего физического урона (аналог бесплатного Exo Skeleton).'
+          ],
+          tips: 'Один из лучших аспектов для танков и дуэлянтов, стремящихся к максимальной выживаемости.',
+          wikiSlug: 'Vesperian',
+          tags: ['aspect', 'race', 'vesperian', 'fortitude', 'willpower', 'раса', 'аспект', 'веспериан']
+        },
+        {
+          id: 'asp-khan',
+          section: 'bosses-races',
+          sectionLabel: 'Аспект / Раса',
+          name: 'Кхан (Khan)',
+          enName: 'Khan',
+          statsBonus: '+2 Strength • +2 Agility',
+          passiveName: 'Martial Prowess',
+          summary: 'Прирождённые мастера оружия с золотыми обручами, способные обращаться с любым снаряжением раньше положенного срока.',
+          obtainmentSteps: ['Редкий аспект при создании персонажа.'],
+          abilities: [
+            'Бонус характеристик: +2 Strength, +2 Agility.',
+            'Пассивная способность: снижает требования по характеристикам для экипировки любого оружия и брони на 3 единицы (например, 72 HVY вместо 75 HVY).'
+          ],
+          tips: 'Экономит 3 драгоценных очка характеристик в любом оружейном билде!',
+          wikiSlug: 'Khan',
+          tags: ['aspect', 'race', 'khan', 'strength', 'agility', 'раса', 'аспект', 'кхан']
+        },
+        {
+          id: 'asp-gremor',
+          section: 'bosses-races',
+          sectionLabel: 'Аспект / Раса',
+          name: 'Гремор (Gremor)',
+          enName: 'Gremor',
+          statsBonus: '+2 Strength • +2 Fortitude',
+          passiveName: 'Nomad\'s Endurance',
+          summary: 'Рогатые кочевники пустошей, привыкшие к долгим переходам в суровых условиях без воды и пищи.',
+          obtainmentSteps: ['Стандартный аспект при создании персонажа.'],
+          abilities: [
+            'Бонус характеристик: +2 Strength, +2 Fortitude.',
+            'Пассивная способность: голод и жажда расходуются значительно медленнее, а встроенный компас помогает ориентироваться в тумане и Глубинах.'
+          ],
+          tips: 'Идеальные стартовые бонусы (+2 STR / +2 FTD) для тяжёлых воинов и PvE-фармеров.',
+          wikiSlug: 'Gremor',
+          tags: ['aspect', 'race', 'gremor', 'strength', 'fortitude', 'раса', 'аспект', 'гремор']
+        },
+        {
+          id: 'asp-ganymede',
+          section: 'bosses-races',
+          sectionLabel: 'Аспект / Раса',
+          name: 'Ганимед (Ganymede)',
+          enName: 'Ganymede',
+          statsBonus: '+2 Intelligence • +2 Willpower',
+          passiveName: 'Depths Resilience',
+          summary: 'Учёные-исследователи с грибовидными шляпками, чьё сознание закалено против шёпота Глубин.',
+          obtainmentSteps: ['Редкий аспект при создании персонажа.'],
+          abilities: [
+            'Бонус характеристик: +2 Intelligence, +2 Willpower.',
+            'Пассивная способность: значительное снижение потери Рассудка (Sanity) в Глубинах и Layer 2, а также бонусы к зельям и знаниям.'
+          ],
+          tips: 'Лучший выбор для исследователей Глубин (Deepbound) и алхимиков Saltchemist.',
+          wikiSlug: 'Ganymede',
+          tags: ['aspect', 'race', 'ganymede', 'intelligence', 'willpower', 'depths', 'раса', 'аспект', 'ганимед']
+        },
+        {
+          id: 'asp-capra',
+          section: 'bosses-races',
+          sectionLabel: 'Аспект / Раса',
+          name: 'Капра (Capra)',
+          enName: 'Capra',
+          statsBonus: '+2 Intelligence • +2 Willpower',
+          passiveName: 'Mark of the Herd (3 Ауры)',
+          summary: 'Мистический народ с изогнутыми рогами и светящимися символами на лбу, дарующими мощные ауры поддержки.',
+          obtainmentSteps: ['Редкий аспект при создании персонажа.'],
+          abilities: [
+            'Бонус характеристик: +2 Intelligence, +2 Willpower.',
+            'Пассивная способность: при отдыхе у костра накладывает одну из 3 меток (Navae — регенерация HP, Ku — восстановление Рассудка, Jurik — восполнение Эфира союзникам).'
+          ],
+          tips: 'Незаменим в командных рейдах (Diluvian Mechanism / Layer 2) благодаря аурам у костра.',
+          wikiSlug: 'Capra',
+          tags: ['aspect', 'race', 'capra', 'intelligence', 'willpower', 'support', 'раса', 'аспект', 'капра']
+        },
+        {
+          id: 'asp-tiran',
+          section: 'bosses-races',
+          sectionLabel: 'Аспект / Раса',
+          name: 'Тиран (Tiran)',
+          enName: 'Tiran',
+          statsBonus: '+2 Agility • +2 Willpower',
+          passiveName: 'Feathered Glider',
+          summary: 'Крылатые дети небес с оперением на руках и за спиной, свободно парящие над пропастями Луминантов.',
+          obtainmentSteps: ['Редкий аспект при создании персонажа.'],
+          abilities: [
+            'Бонус характеристик: +2 Agility, +2 Willpower.',
+            'Пассивная способность: встроенный перьевой глайдер (не требует крафта Glider) и сниженный урон от падения с высоты.'
+          ],
+          tips: 'Огромное удобство при исследовании горных локаций и ущелий Layer 2 без риска разбиться.',
+          wikiSlug: 'Tiran',
+          tags: ['aspect', 'race', 'tiran', 'agility', 'willpower', 'glider', 'раса', 'аспект', 'тиран']
+        }
+      ],
+
+      resonances: [
+        {
+          id: 'res-sacred-field',
+          section: 'overview',
+          sectionLabel: 'Резонанс • Колокол',
+          name: 'Священное поле',
+          enName: 'Sacred Field',
+          reqBadge: 'Resonance (C)',
+          summary: 'Создаёт защитный энергетический купол вокруг пользователя, снижающий входящий урон (до 50%+) и замедляющий врагов внутри области.',
+          obtainmentSteps: [
+            'Наберите достаточный уровень Resonance Progress (побеждая боссов Duke Erisia, Chaser, Ferryman или зачищая Глубины).',
+            'Поговорите с NPC Sibex в Eastern Luminant, чтобы проверить прогресс, и получите смертельный удар от врага для пробуждения Колокола.'
+          ],
+          abilities: [
+            'Купол защиты: снижает весь входящий урон по вам внутри поля.',
+            'В Corrupted-версии накладывает сильное замедление на всех противников в радиусе.'
+          ],
+          tips: 'Лучший защитный колокол для тяжёлых танков и выживания в затяжных боях 1vX.',
+          wikiSlug: 'Resonance',
+          tags: ['resonance', 'bell', 'sacred field', 'резонанс', 'колокол', 'священное поле']
+        },
+        {
+          id: 'res-run-it-back',
+          section: 'overview',
+          sectionLabel: 'Резонанс • Колокол',
+          name: 'Возврат времени',
+          enName: 'Run It Back',
+          reqBadge: 'Resonance (C)',
+          summary: 'Фиксирует вашу текущую позицию и запас здоровья. При повторном нажатии или получении смертельного урона возвращает вас назад во времени.',
+          obtainmentSteps: [
+            'Пробуждается случайным образом при получении Резонанса (можно перероллить у Yun\'Shul в Temple of Hearts за Idol of Yun\'Shul).'
+          ],
+          abilities: [
+            'Временной якорь: защищает от мгновенного добивания (Grip) и спасает жизнь в критический момент.',
+            'В Corrupted-версии время действия якоря значительно увеличено.'
+          ],
+          tips: 'Незаменим в PvP-ганках и при соло-зачистке опасных подземелий Layer 2.',
+          wikiSlug: 'Resonance',
+          tags: ['resonance', 'bell', 'run it back', 'резонанс', 'колокол', 'возврат времени']
+        },
+        {
+          id: 'res-wind-up',
+          section: 'overview',
+          sectionLabel: 'Резонанс • Колокол',
+          name: 'Разгон удара',
+          enName: 'Wind Up',
+          reqBadge: 'Resonance (C)',
+          summary: 'Накапливает кинетический заряд при активации, многократно усиливая урон следующего удара оружием или боевой мантры.',
+          obtainmentSteps: [
+            'Пробуждается в качестве Резонанса при достаточном прогрессе (Sibex) и предсмертном состоянии.'
+          ],
+          abilities: [
+            'Взрывной множитель урона на следующую атаку — способен снести более половины HP за один удар.',
+            'Идеально сочетается с тяжёлым оружием (Hivelord\'s Hubris, Railblade) и Strong Left.'
+          ],
+          tips: 'Активируйте Wind Up во время парирования или оглушения врага для гарантированного сокрушительного попадания.',
+          wikiSlug: 'Resonance',
+          tags: ['resonance', 'bell', 'wind up', 'резонанс', 'колокол', 'разгон']
+        },
+        {
+          id: 'res-reaper',
+          section: 'overview',
+          sectionLabel: 'Резонанс • Колокол',
+          name: 'Жнец душ',
+          enName: 'Reaper',
+          reqBadge: 'Resonance (C)',
+          summary: 'Мгновенно добивает (Grip) всех нокаутированных врагов в радиусе действия, восстанавливая вам здоровье и не позволяя союзникам поднять их.',
+          obtainmentSteps: [
+            'Получается при пробуждении Колокола или через переролл у алтаря Yun\'Shul.'
+          ],
+          abilities: [
+            'Мгновенная казнь по области без анимации наклона (невозможно сбить ударом).',
+            'Восстанавливает HP за каждого поглощённого противника.'
+          ],
+          tips: 'Абсолютная мета для массовых сражений (Depths Ganks / Guild Wars), где обычное добивание легко прерывают.',
+          wikiSlug: 'Resonance',
+          tags: ['resonance', 'bell', 'reaper', 'резонанс', 'колокол', 'жнец']
+        },
+        {
+          id: 'res-kamui',
+          section: 'overview',
+          sectionLabel: 'Резонанс • Колокол',
+          name: 'Камуи (Карманное измерение)',
+          enName: 'Kamui',
+          reqBadge: 'Resonance (C)',
+          summary: 'Открывает пространственный разлом и переносит персонажа в безопасное карманное измерение, где можно переждать опасность или подлечиться.',
+          obtainmentSteps: [
+            'Получается при пробуждении Резонанса (редкий пространственный тип Колокола).'
+          ],
+          abilities: [
+            'Мгновенный уход из-под фокуса нескольких противников.',
+            'Corrupted Kamui: затягивает в карманное измерение и врагов рядом с вами!'
+          ],
+          tips: 'Отличный инструмент для тактического отступления и перегруппировки в сложных боях.',
+          wikiSlug: 'Resonance',
+          tags: ['resonance', 'bell', 'kamui', 'резонанс', 'колокол', 'камуи']
+        },
+        {
+          id: 'res-crazy-slots',
+          section: 'overview',
+          sectionLabel: 'Резонанс • Легендарный',
+          name: 'Безумные слоты',
+          enName: 'Crazy Slots',
+          reqBadge: 'Legendary Resonance',
+          summary: 'Легендарный Резонанс, призывающий случайное мифическое оружие (Косу, Двуручный меч, Парные пистолеты и др.) с колоссальным уроном.',
+          obtainmentSteps: [
+            'Выпадает с редким шансом при пробуждении Колокола или переролле у Yun\'Shul.'
+          ],
+          abilities: [
+            'Призывает временное божественное оружие с уникальным разрушительным критическим ударом.',
+            'Позволяет использовать эндгейм-оружие даже на билдах без высоких оружейных статов.'
+          ],
+          tips: 'Один из самых редких и желанных колоколов в игре для PvE и фана.',
+          wikiSlug: 'Resonance',
+          tags: ['resonance', 'bell', 'crazy slots', 'legendary', 'резонанс', 'колокол', 'безумные слоты']
+        }
+      ],
+
+      murmurs: [
+        {
+          id: 'mur-ardour',
+          section: 'overview',
+          sectionLabel: 'Мур • Шёпот Песни',
+          name: 'Пылкость (Ardour)',
+          enName: 'Murmur: Ardour',
+          reqBadge: 'Победа над Kaido • Клавиша H',
+          summary: 'Усиливает ваше оружие энергией воли, многократно повышая урон по стойке врага (Posture), и открывает устрашающий крик Ardour Scream.',
+          obtainmentSteps: [
+            'Найдите и победите морского змея Kaido (The Dread Serpent) в водах Voidsea.',
+            'Поговорите с духом после победы, чтобы пробудить Murmur: Ardour.'
+          ],
+          abilities: [
+            'Активация (H): окутывает оружие аурой, пробивающей блок за считанные удары.',
+            'Талант Ardour Scream (15 STR + 40 WLL): выпускает боевой клич, накладывающий на врагов уязвимость (+25% входящего урона).'
+          ],
+          tips: 'Обязателен для любого PvE- и PvP-билда, ориентированного на быстрый пролом блока (Guardbreak).',
+          wikiSlug: 'Murmur',
+          tags: ['murmur', 'ardour', 'ardour scream', 'kaido', 'мур', 'пылкость']
+        },
+        {
+          id: 'mur-rhythm',
+          section: 'overview',
+          sectionLabel: 'Мур • Шёпот Песни',
+          name: 'Ритм (Rhythm)',
+          enName: 'Murmur: Rhythm',
+          reqBadge: 'Квест в Etrean Luminant • Клавиша G',
+          summary: 'Позволяет прислушаться к биению Песни окружающих существ, подсвечивая силуэты игроков и монстров сквозь стены и в полной темноте.',
+          obtainmentSteps: [
+            'Пройдите цепочку квестов на концентрацию и гармонию у наставника в Etrean Luminant (Isle of Vigils / Hive).'
+          ],
+          abilities: [
+            'Активация (G): отображает контуры и уровень опасности всех существ вокруг даже сквозь препятствия.',
+            'Помогает заранее обнаруживать засады Voidwalker-ов и невидимых ассасинов.'
+          ],
+          tips: 'Незаменим при фарме в Глубинах и Layer 2, где плохая видимость и высок риск засады.',
+          wikiSlug: 'Murmur',
+          tags: ['murmur', 'rhythm', 'мур', 'ритм']
+        },
+        {
+          id: 'mur-tacet',
+          section: 'overview',
+          sectionLabel: 'Мур • Шёпот Песни',
+          name: 'Безмолвие (Tacet)',
+          enName: 'Murmur: Tacet',
+          reqBadge: 'Квест скрытности в Etrea • Клавиша H',
+          summary: 'Подавляет звучание вашей Песни, делая персонажа практически невидимым и бесшумным при приседании вне боя.',
+          obtainmentSteps: [
+            'Выполните тайное задание по скрытному устранению цели у наставника в Etris.'
+          ],
+          abilities: [
+            'Активация (H) в приседе: делает персонажа полупрозрачным, скрывая никнейм и звуки шагов.',
+            'Первый удар из невидимости наносит повышенный урон и сбивает врага с толку.'
+          ],
+          tips: 'Идеальный мур для игроков с контрактами Voidwalker и ассасинов на Shadowcast.',
+          wikiSlug: 'Murmur',
+          tags: ['murmur', 'tacet', 'stealth', 'мур', 'безмолвие', 'невидимость']
+        }
+      ]
+    };
+
+    // Единый плоский массив всех статей для глобального поиска и открытия модальных окон
+    const ALL_ENTRIES = [
+      ...WIKI_DATA.weapons,
+      ...WIKI_DATA.attunements,
+      ...WIKI_DATA.oaths,
+      ...WIKI_DATA.bosses,
+      ...WIKI_DATA.aspects,
+      ...WIKI_DATA.resonances,
+      ...WIKI_DATA.murmurs,
+    ];
+
+    // Состояние приложения
+    const state = {
+      activeTab: 'overview',
+      searchQuery: '',
+      weaponFilter: 'all',
+      attunementFilter: 'all',
+      oathFilter: 'all',
+    };
+
+    // ==================== ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderOverviewExtras();
+        renderWeapons();
+        renderAttunements();
+        renderOaths();
+        renderBossesAndAspects();
+        updateTabStyles();
+        updateFilterButtonStyles();
+        updateArticleCounter();
+        bindGlobalEvents();
+      } catch (err) {
+        console.error('Ошибка инициализации Deepwoken Wiki:', err);
+      }
+    });
+
+    // Привязка обработчиков клавиатуры и живого поиска
+    function bindGlobalEvents() {
+      const searchInput = document.getElementById('globalSearchInput');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value.trim();
+          handleSearchUpdate();
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        // Клавиша "/" фокусирует строку глобального поиска
+        if (e.key === '/' && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+        // Клавиша "Escape" закрывает модальное окно или очищает поиск
+        if (e.key === 'Escape') {
+          const modal = document.getElementById('wikiModal');
+          if (modal && !modal.classList.contains('hidden')) {
+            closeWikiModal();
+          } else if (state.searchQuery) {
+            resetAllFilters(false);
+          }
+        }
+      });
+    }
+
+    // ==================== НАВИГАЦИЯ ПО ВКЛАДКАМ ====================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+
+      // Если пользователь кликнул на конкретный раздел во время активного поиска,
+      // очищаем поисковую строку, чтобы сразу открыть выбранный раздел
+      if (state.searchQuery) {
+        state.searchQuery = '';
+        const input = document.getElementById('globalSearchInput');
+        if (input) input.value = '';
+      }
+
+      document.getElementById('globalSearchSection').classList.add('hidden');
+
+      document.querySelectorAll('.tab-section').forEach((sec) => {
+        sec.classList.add('hidden');
+      });
+
+      const targetSection = document.getElementById(`section-${tabName}`);
+      if (targetSection) {
+        targetSection.classList.remove('hidden');
+      }
+
+      updateTabStyles();
+      updateArticleCounter();
+    }
+
+    function updateTabStyles() {
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const isCurrent = !state.searchQuery && btn.dataset.tab === state.activeTab;
+        if (isCurrent) {
+          btn.className = 'nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2 bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/50';
+        } else {
+          btn.className = 'nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2 bg-[#0D1311] text-[#8E9E97] hover:text-[#E6EFEA] hover:bg-[#121B18] border border-[#1C2B25]';
+        }
+      });
+    }
+
+    // ==================== ГЛОБАЛЬНЫЙ ПОИСК И СБРОС ФИЛЬТРОВ ====================
+    function handleSearchUpdate() {
+      const query = state.searchQuery.toLowerCase();
+      const searchSection = document.getElementById('globalSearchSection');
+      const grid = document.getElementById('globalSearchGrid');
+      const emptyBox = document.getElementById('globalSearchEmpty');
+      const summaryText = document.getElementById('searchQuerySummary');
+
+      if (!query) {
+        searchSection.classList.add('hidden');
+        switchTab(state.activeTab);
+        return;
+      }
+
+      // Скрываем обычные вкладки и показываем результаты глобального поиска
+      document.querySelectorAll('.tab-section').forEach((sec) => sec.classList.add('hidden'));
+      searchSection.classList.remove('hidden');
+      updateTabStyles();
+
+      const matches = ALL_ENTRIES.filter((item) => {
+        const searchableBlob = [
+          item.name,
+          item.enName,
+          item.sectionLabel,
+          item.categoryLabel || '',
+          item.reqBadge || '',
+          item.location || '',
+          item.keyLoot || '',
+          item.statsBonus || '',
+          item.summary || '',
+          ...(item.reqList || []),
+          ...(item.subpaths || []),
+          ...(item.tags || []),
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return searchableBlob.includes(query);
+      });
+
+      summaryText.innerHTML = `Запрос: <span class="font-mono text-[#34D399]">"${escapeHtml(state.searchQuery)}"</span> — найдено совпадений по всей энциклопедии: <strong class="text-[#E6EFEA]">${matches.length}</strong>`;
+
+      if (matches.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+      } else {
+        emptyBox.classList.add('hidden');
+        grid.innerHTML = matches.map((item) => createSearchResultCard(item)).join('');
+      }
+
+      updateCounterDisplay(matches.length);
+    }
+
+    function resetAllFilters(goHome = false) {
+      state.searchQuery = '';
+      state.weaponFilter = 'all';
+      state.attunementFilter = 'all';
+      state.oathFilter = 'all';
+
+      const input = document.getElementById('globalSearchInput');
+      if (input) input.value = '';
+
+      renderWeapons();
+      renderAttunements();
+      renderOaths();
+      updateFilterButtonStyles();
+
+      if (goHome) {
+        switchTab('overview');
+      } else {
+        switchTab(state.activeTab);
+      }
+    }
+
+    // ==================== ФИЛЬТРЫ ВНУТРИ РАЗДЕЛОВ ====================
+    function setWeaponFilter(filter) {
+      state.weaponFilter = filter;
+      renderWeapons();
+      updateFilterButtonStyles();
+      updateArticleCounter();
+    }
+
+    function setAttunementFilter(filter) {
+      state.attunementFilter = filter;
+      renderAttunements();
+      updateFilterButtonStyles();
+      updateArticleCounter();
+    }
+
+    function setOathFilter(filter) {
+      state.oathFilter = filter;
+      renderOaths();
+      updateFilterButtonStyles();
+      updateArticleCounter();
+    }
+
+    function updateFilterButtonStyles() {
+      // Кнопки фильтра оружия
+      document.querySelectorAll('.weapon-filter-btn').forEach((btn) => {
+        const active = btn.dataset.weaponFilter === state.weaponFilter;
+        btn.className = active
+          ? 'weapon-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#10B981] text-[#070A09] font-semibold'
+          : 'weapon-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#070A09] text-[#8E9E97] hover:text-[#E6EFEA] border border-[#1C2B25]';
+      });
+
+      // Кнопки фильтра магии
+      document.querySelectorAll('.attunement-filter-btn').forEach((btn) => {
+        const active = btn.dataset.attunementFilter === state.attunementFilter;
+        btn.className = active
+          ? 'attunement-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#10B981] text-[#070A09] font-semibold'
+          : 'attunement-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#070A09] text-[#8E9E97] hover:text-[#E6EFEA] border border-[#1C2B25]';
+      });
+
+      // Кнопки фильтра клятв
+      document.querySelectorAll('.oath-filter-btn').forEach((btn) => {
+        const active = btn.dataset.oathFilter === state.oathFilter;
+        btn.className = active
+          ? 'oath-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#10B981] text-[#070A09] font-semibold'
+          : 'oath-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#070A09] text-[#8E9E97] hover:text-[#E6EFEA] border border-[#1C2B25]';
+      });
+    }
+
+    // Обновление счётчика найденных статей в шапке
+    function updateArticleCounter() {
+      if (state.searchQuery) return;
+
+      let count = ALL_ENTRIES.length;
+      if (state.activeTab === 'overview') {
+        count = ALL_ENTRIES.length;
+      } else if (state.activeTab === 'weapons') {
+        count = state.weaponFilter === 'all'
+          ? WIKI_DATA.weapons.length
+          : WIKI_DATA.weapons.filter((w) => w.category === state.weaponFilter).length;
+      } else if (state.activeTab === 'attunements') {
+        count = state.attunementFilter === 'all'
+          ? WIKI_DATA.attunements.length
+          : WIKI_DATA.attunements.filter((a) => a.subCategory === state.attunementFilter).length;
+      } else if (state.activeTab === 'oaths') {
+        count = state.oathFilter === 'all'
+          ? WIKI_DATA.oaths.length
+          : WIKI_DATA.oaths.filter((o) => o.role === state.oathFilter).length;
+      } else if (state.activeTab === 'bosses-races') {
+        count = WIKI_DATA.bosses.length + WIKI_DATA.aspects.length;
+      }
+
+      updateCounterDisplay(count);
+    }
+
+    function updateCounterDisplay(count) {
+      const desktopEl = document.getElementById('desktopArticleCounter');
+      const mobileEl = document.getElementById('mobileArticleCounter');
+      if (desktopEl) desktopEl.textContent = count;
+      if (mobileEl) mobileEl.innerHTML = `Статей: <strong class="text-[#34D399]">${count}</strong>`;
+    }
+
+    // ==================== РЕНДЕР РАЗДЕЛОВ ====================
+    function renderOverviewExtras() {
+      const resGrid = document.getElementById('resonancesGrid');
+      const murGrid = document.getElementById('murmursGrid');
+
+      if (resGrid) {
+        resGrid.innerHTML = WIKI_DATA.resonances
+          .map(
+            (res) => `
+          <div onclick="openWikiModal('${res.id}')" class="wiki-card rounded-xl p-4 cursor-pointer flex flex-col justify-between space-y-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-semibold text-sm text-[#E6EFEA]">${res.name}</span>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30 shrink-0">${res.enName}</span>
+              </div>
+              <p class="text-xs text-[#8E9E97] leading-relaxed">${res.summary}</p>
+            </div>
+            <div class="pt-1 flex items-center justify-between text-[11px] font-mono text-[#34D399]">
+              <span>${res.reqBadge}</span>
+              <span>Подробнее →</span>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+      }
+
+      if (murGrid) {
+        murGrid.innerHTML = WIKI_DATA.murmurs
+          .map(
+            (mur) => `
+          <div onclick="openWikiModal('${mur.id}')" class="wiki-card rounded-xl p-4 cursor-pointer flex flex-col justify-between space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-sm text-[#E6EFEA]">${mur.name}</span>
+              <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30 shrink-0">${mur.reqBadge}</span>
+            </div>
+            <p class="text-xs text-[#8E9E97] leading-relaxed">${mur.summary}</p>
+            <div class="text-[11px] font-mono text-[#34D399] text-right">Открыть сводку →</div>
+          </div>
+        `
+          )
+          .join('');
+      }
+    }
+
+    function renderWeapons() {
+      const grid = document.getElementById('weaponsGrid');
+      if (!grid) return;
+
+      const filtered = state.weaponFilter === 'all'
+        ? WIKI_DATA.weapons
+        : WIKI_DATA.weapons.filter((w) => w.category === state.weaponFilter);
+
+      grid.innerHTML = filtered
+        .map(
+          (w) => `
+        <article onclick="openWikiModal('${w.id}')" class="wiki-card rounded-xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <!-- Верхние бейджи категории и требований -->
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#070A09] border border-[#1C2B25] text-[#8E9E97]">
+                ${w.categoryLabel}
+              </span>
+              <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/35">
+                ${w.reqBadge}
+              </span>
+            </div>
+
+            <!-- Заголовок -->
+            <div>
+              <h3 class="text-base font-semibold text-[#E6EFEA]">${w.enName}</h3>
+              <p class="text-xs text-[#34D399]">${w.name}</p>
+            </div>
+
+            <!-- Компактная таблица характеристик -->
+            <div class="grid grid-cols-3 gap-1.5 p-2.5 rounded-lg bg-[#070A09] border border-[#1C2B25] font-mono text-center">
+              <div>
+                <div class="text-[10px] text-[#8E9E97] uppercase">Урон</div>
+                <div class="text-xs font-semibold text-[#E6EFEA]">${w.stats.damage}</div>
+              </div>
+              <div class="border-x border-[#1C2B25]">
+                <div class="text-[10px] text-[#8E9E97] uppercase">Скорость</div>
+                <div class="text-xs font-semibold text-[#34D399]">${w.stats.speed}</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-[#8E9E97] uppercase">Вес</div>
+                <div class="text-xs font-semibold text-[#E6EFEA]">${w.stats.weight}</div>
+              </div>
+            </div>
+
+            <!-- Краткий способ получения -->
+            <p class="text-xs text-[#8E9E97] leading-relaxed">
+              <strong class="text-[#E6EFEA] font-medium">Получение:</strong> ${w.obtainmentShort}
+            </p>
+          </div>
+
+          <div class="pt-2 border-t border-[#1C2B25]/70 flex items-center justify-between text-[11px] font-mono">
+            <span class="text-[#8E9E97]">PEN: ${w.stats.pen}</span>
+            <span class="text-[#34D399]">Полная сводка →</span>
+          </div>
+        </article>
+      `
+        )
+        .join('');
+    }
+
+    function renderAttunements() {
+      const grid = document.getElementById('attunementsGrid');
+      if (!grid) return;
+
+      const filtered = state.attunementFilter === 'all'
+        ? WIKI_DATA.attunements
+        : WIKI_DATA.attunements.filter((a) => a.subCategory === state.attunementFilter);
+
+      grid.innerHTML = filtered
+        .map(
+          (att) => `
+        <article onclick="openWikiModal('${att.id}')" class="wiki-card rounded-xl p-5 cursor-pointer flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-[#E6EFEA]">${att.enName}</h3>
+                <p class="text-xs text-[#34D399]">${att.name}</p>
+              </div>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/35">
+                ${att.reqBadge}
+              </span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-[#8E9E97] leading-relaxed">
+              ${att.summary}
+            </p>
+
+            <!-- Бейджи подпутей (Paths) -->
+            <div class="space-y-1.5">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[#8E9E97]">Подпути и особенности:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${att.subpaths
+                  .map(
+                    (sp) => `
+                  <span class="font-mono text-[11px] px-2.5 py-1 rounded-md bg-[#070A09] border border-[#1C2B25] text-[#E6EFEA]">
+                    ${sp}
+                  </span>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2.5 border-t border-[#1C2B25]/70 flex items-center justify-between text-xs font-mono">
+            <span class="text-[#8E9E97]">Мантры, таланты и квест</span>
+            <span class="text-[#34D399]">Открыть статью →</span>
+          </div>
+        </article>
+      `
+        )
+        .join('');
+    }
+
+    function renderOaths() {
+      const grid = document.getElementById('oathsGrid');
+      if (!grid) return;
+
+      const filtered = state.oathFilter === 'all'
+        ? WIKI_DATA.oaths
+        : WIKI_DATA.oaths.filter((o) => o.role === state.oathFilter);
+
+      grid.innerHTML = filtered
+        .map(
+          (oath) => `
+        <article onclick="openWikiModal('${oath.id}')" class="wiki-card rounded-xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded ${
+                oath.role === 'combat'
+                  ? 'bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30'
+                  : 'bg-[#070A09] text-[#8E9E97] border border-[#1C2B25]'
+              }">
+                ${oath.roleLabel}
+              </span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#070A09] border border-[#1C2B25] text-[#E6EFEA] truncate max-w-[170px]" title="${oath.reqBadge}">
+                ${oath.reqBadge}
+              </span>
+            </div>
+
+            <div>
+              <h3 class="text-base font-bold text-[#E6EFEA]">${oath.enName}</h3>
+              <p class="text-xs text-[#34D399]">${oath.name}</p>
+            </div>
+
+            <p class="text-xs text-[#8E9E97] leading-relaxed">
+              ${oath.summary}
+            </p>
+
+            <div class="p-2.5 rounded-lg bg-[#070A09] border border-[#1C2B25] font-mono text-[11px] text-[#E6EFEA]">
+              <span class="text-[#8E9E97]">Бонус:</span> ${oath.slotsBonus}
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-[#1C2B25]/70 flex items-center justify-between text-[11px] font-mono">
+            <span class="text-[#8E9E97]">Условия и Мантры</span>
+            <span class="text-[#34D399]">Подробнее →</span>
+          </div>
+        </article>
+      `
+        )
+        .join('');
+    }
+
+    function renderBossesAndAspects() {
+      const tbody = document.getElementById('bossesTableBody');
+      const aspectsGrid = document.getElementById('aspectsGrid');
+
+      if (tbody) {
+        tbody.innerHTML = WIKI_DATA.bosses
+          .map(
+            (boss) => `
+          <tr onclick="openWikiModal('${boss.id}')" class="hover:bg-[#121B18] cursor-pointer transition-colors group">
+            <td class="py-3.5 px-4">
+              <div class="font-semibold text-[#E6EFEA] group-hover:text-[#34D399] transition-colors">${boss.enName}</div>
+              <div class="text-xs text-[#8E9E97]">${boss.name}</div>
+            </td>
+            <td class="py-3.5 px-4 font-mono text-xs text-[#E6EFEA]">
+              ${boss.location}
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30 whitespace-nowrap">
+                ${boss.recPower}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-[#8E9E97] max-w-xs">
+              ${boss.keyLoot}
+            </td>
+            <td class="py-3.5 px-4 text-right font-mono text-xs text-[#34D399] whitespace-nowrap">
+              Тактика →
+            </td>
+          </tr>
+        `
+          )
+          .join('');
+      }
+
+      if (aspectsGrid) {
+        aspectsGrid.innerHTML = WIKI_DATA.aspects
+          .map(
+            (asp) => `
+          <article onclick="openWikiModal('${asp.id}')" class="wiki-card rounded-xl p-4 cursor-pointer flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-1">
+                <h3 class="text-sm font-bold text-[#E6EFEA]">${asp.enName}</h3>
+                <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/30">
+                  ASPECT
+                </span>
+              </div>
+              <div class="font-mono text-[11px] text-[#34D399] bg-[#070A09] border border-[#1C2B25] px-2 py-1 rounded">
+                ${asp.statsBonus}
+              </div>
+              <p class="text-xs text-[#8E9E97] leading-relaxed">
+                ${asp.summary}
+              </p>
+            </div>
+            <div class="pt-2 border-t border-[#1C2B25]/70 flex items-center justify-between text-[10px] font-mono text-[#8E9E97]">
+              <span class="truncate max-w-[130px]">${asp.passiveName}</span>
+              <span class="text-[#34D399]">Детали →</span>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+      }
+    }
+
+    // Карточка для режима глобального поиска
+    function createSearchResultCard(item) {
+      const badgeText = item.reqBadge || item.recPower || item.statsBonus || 'Wiki Entry';
+      return `
+        <article onclick="openWikiModal('${item.id}')" class="wiki-card rounded-xl p-4 sm:p-5 cursor-pointer flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-[#070A09] border border-[#1C2B25] text-[#8E9E97]">
+                ${item.sectionLabel}
+              </span>
+              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#10B981]/10 text-[#34D399] border border-[#10B981]/35 truncate max-w-[170px]">
+                ${badgeText}
+              </span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-[#E6EFEA]">${item.enName}</h3>
+              <p class="text-xs text-[#34D399]">${item.name}</p>
+            </div>
+            <p class="text-xs text-[#8E9E97] leading-relaxed line-clamp-3">
+              ${item.summary}
+            </p>
+          </div>
+          <div class="pt-2 border-t border-[#1C2B25]/70 flex items-center justify-between text-[11px] font-mono text-[#34D399]">
+            <span>Открыть полную сводку</span>
+            <span>→</span>
+          </div>
+        </article>
+      `;
+    }
+
+    // ==================== МОДАЛЬНОЕ ОКНО ПОЛНОЙ ВИКИ-СВОДКИ ====================
+    function openWikiModal(itemId) {
+      const item = ALL_ENTRIES.find((entry) => entry.id === itemId);
+      if (!item) return;
+
+      const modal = document.getElementById('wikiModal');
+      const badgesEl = document.getElementById('modalBadges');
+      const titleEl = document.getElementById('modalTitle');
+      const subtitleEl = document.getElementById('modalSubtitle');
+      const bodyEl = document.getElementById('modalBody');
+      const wikiLinkEl = document.getElementById('modalWikiLink');
+
+      // Бейджи в шапке модального окна
+      const badges = [
+        `<span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#070A09] border border-[#1C2B25] text-[#8E9E97]">${item.sectionLabel}</span>`,
+      ];
+      if (item.reqBadge) {
+        badges.push(`<span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/40">${item.reqBadge}</span>`);
+      }
+      if (item.recPower) {
+        badges.push(`<span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/40">${item.recPower}</span>`);
+      }
+      if (item.statsBonus) {
+        badges.push(`<span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/40">${item.statsBonus}</span>`);
+      }
+
+      badgesEl.innerHTML = badges.join('');
+      titleEl.textContent = item.name;
+      subtitleEl.textContent = item.enName;
+      wikiLinkEl.href = `https://deepwoken.fandom.com/wiki/${encodeURIComponent(item.wikiSlug || 'Deepwoken_Wiki')}`;
+
+      // Формируем содержимое модального окна
+      let html = `
+        <p class="text-[#E6EFEA] leading-relaxed">${item.summary}</p>
+      `;
+
+      // Если есть таблица характеристик оружия
+      if (item.stats) {
+        html += `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-3 rounded-xl bg-[#070A09] border border-[#1C2B25] font-mono text-center">
+            <div>
+              <div class="text-[10px] text-[#8E9E97] uppercase">Базовый урон</div>
+              <div class="text-sm font-bold text-[#E6EFEA] mt-0.5">${item.stats.damage}</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-[#8E9E97] uppercase">Скорость</div>
+              <div class="text-sm font-bold text-[#34D399] mt-0.5">${item.stats.speed}</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-[#8E9E97] uppercase">Вес (Weight)</div>
+              <div class="text-sm font-bold text-[#E6EFEA] mt-0.5">${item.stats.weight}</div>
+            </div>
+            <div>
+              <div class="text-[10px] text-[#8E9E97] uppercase">Пробитие (PEN)</div>
+              <div class="text-sm font-bold text-[#34D399] mt-0.5">${item.stats.pen}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Если это Босс — показываем локацию, HP и ключевой лут
+      if (item.location) {
+        html += `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 rounded-xl bg-[#070A09] border border-[#1C2B25] text-xs">
+            <div>
+              <span class="font-mono text-[#8E9E97] block uppercase text-[10px]">Локация:</span>
+              <span class="text-[#E6EFEA] font-medium">${item.location}</span>
+            </div>
+            <div>
+              <span class="font-mono text-[#8E9E97] block uppercase text-[10px]">Запас здоровья (HP):</span>
+              <span class="font-mono text-[#34D399] font-medium">${item.hp}</span>
+            </div>
+            <div class="sm:col-span-2 pt-1 border-t border-[#1C2B25]">
+              <span class="font-mono text-[#8E9E97] block uppercase text-[10px]">Ключевой лут:</span>
+              <span class="text-[#E6EFEA]">${item.keyLoot}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Точные требования
+      if (item.reqList && item.reqList.length) {
+        html += `
+          <div class="space-y-2">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-[#34D399]">Точные требования (Requirements)</h4>
+            <div class="flex flex-wrap gap-1.5">
+              ${item.reqList
+                .map(
+                  (req) => `
+                <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-[#070A09] border border-[#1C2B25] text-[#E6EFEA]">
+                  ${req}
+                </span>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      // Пошаговый способ получения (Obtainment)
+      if (item.obtainmentSteps && item.obtainmentSteps.length) {
+        html += `
+          <div class="space-y-2">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-[#34D399]">Способ получения (Obtainment)</h4>
+            <ol class="space-y-2">
+              ${item.obtainmentSteps
+                .map(
+                  (step, idx) => `
+                <li class="flex items-start gap-2.5 p-2.5 rounded-lg bg-[#070A09] border border-[#1C2B25] text-xs text-[#E6EFEA]">
+                  <span class="font-mono font-bold text-[#34D399] shrink-0">0${idx + 1}.</span>
+                  <span>${step}</span>
+                </li>
+              `
+                )
+                .join('')}
+            </ol>
+          </div>
+        `;
+      }
+
+      // Ключевые мантры и таланты (для магии)
+      if (item.keyMantras && item.keyMantras.length) {
+        html += `
+          <div class="space-y-2">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-[#34D399]">Ключевые Мантры (Key Mantras)</h4>
+            <ul class="space-y-1.5 text-xs text-[#E6EFEA]">
+              ${item.keyMantras
+                .map(
+                  (m) => `
+                <li class="p-2 rounded-lg bg-[#070A09] border border-[#1C2B25] flex items-start gap-2">
+                  <span class="text-[#10B981] font-mono">◆</span>
+                  <span>${m}</span>
+                </li>
+              `
+                )
+                .join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      if (item.keyTalents && item.keyTalents.length) {
+        html += `
+          <div class="space-y-2">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-[#34D399]">Подпути и Таланты (Paths & Talents)</h4>
+            <ul class="space-y-1.5 text-xs text-[#E6EFEA]">
+              ${item.keyTalents
+                .map(
+                  (t) => `
+                <li class="p-2 rounded-lg bg-[#070A09] border border-[#1C2B25] flex items-start gap-2">
+                  <span class="text-[#34D399] font-mono">✦</span>
+                  <span>${t}</span>
+                </li>
+              `
+                )
+                .join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      // Способности / Приёмы / Механики (для оружия, клятв, боссов, аспектов)
+      if (item.abilities && item.abilities.length) {
+        html += `
+          <div class="space-y-2">
+            <h4 class="font-mono text-xs uppercase tracking-wider text-[#34D399]">Способности и особенности (Abilities)</h4>
+            <ul class="space-y-1.5 text-xs text-[#E6EFEA]">
+              ${item.abilities
+                .map(
+                  (ab) => `
+                <li class="p-2.5 rounded-lg bg-[#070A09] border border-[#1C2B25] flex items-start gap-2">
+                  <span class="text-[#10B981] font-mono">▸</span>
+                  <span>${ab}</span>
+                </li>
+              `
+                )
+                .join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      // Советы по применению
+      if (item.tips) {
+        html += `
+          <div class="p-3.5 rounded-xl bg-[#10B981]/10 border border-[#10B981]/35 text-xs text-[#E6EFEA]">
+            <span class="font-mono font-semibold text-[#34D399] uppercase block mb-1">Совет по билду и применению:</span>
+            ${item.tips}
+          </div>
+        `;
+      }
+
+      bodyEl.innerHTML = html;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWikiModal() {
+      const modal = document.getElementById('wikiModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target.id === 'wikiModal') {
+        closeWikiModal();
+      }
+    }
+
+    // Безопасное экранирование HTML при выводе поискового запроса
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
