@@ -2003,7 +2003,11 @@
             switchTab(target.getAttribute('data-tab'));
           } else if (action === 'set-sub') {
             setSubFilter(target.getAttribute('data-tab'), target.getAttribute('data-val'));
-            } else if (action === 'close-modal') {
+          } else if (action === 'set-sub2') {
+            setSub2Filter(target.getAttribute('data-tab'), target.getAttribute('data-val'));
+          } else if (action === 'open-modal') {
+            openWikiModal(target.getAttribute('data-id'));
+          } else if (action === 'close-modal') {
             closeWikiModal();
           } else if (action === 'modal-backdrop') {
             if (e.target.id === 'wikiModal') closeWikiModal();
@@ -2284,10 +2288,10 @@
           html += '<button type="button" data-action="set-sub2" data-tab="' + tabKey + '" data-val="all" class="' + allSub2Cls + '">' + t.allSubcats + '</button>';
           html += sub2Options.map(function (s2) {
             var act2 = activeSub2 === s2.val;
+            var cls2 = act2
               ? 'px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#10b981]/20 text-[#34d399] border border-[#10b981]/50'
               : 'px-2.5 py-1 rounded-md text-xs font-mono bg-[#050807] text-[#8aa095] hover:text-[#e7f3ed] border border-[#16261f]';
             return '<button type="button" data-action="set-sub2" data-tab="' + tabKey + '" data-val="' + s2.val + '" class="' + cls2 + '">' + s2[lang] + '</button>';
-            var cls2 = act2
           }).join('');
           html += '</div>';
         }
