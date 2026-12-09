@@ -258,6 +258,49 @@
     </div>
   </div>
 
+  <!-- ==================== WELCOME MODAL ==================== -->
+  <div id="welcomeModal" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 modal-backdrop" data-action="welcome-backdrop">
+    <div class="modal-panel w-full max-w-xl rounded-2xl flex flex-col overflow-hidden">
+      <div class="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-[#16261f] bg-[#050807]/85">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-[#0b110e] border border-[#10b981]/50 shadow-[0_0_20px_rgba(16,185,129,0.25)] flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#34d399] drop-shadow-[0_0_6px_rgba(52,211,153,0.75)]" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="26" stroke="#10b981" stroke-opacity="0.45" stroke-width="2" />
+              <circle cx="32" cy="32" r="13" stroke="currentColor" stroke-width="2.8" />
+              <path d="M32 5 L36.5 18 L32 15 L27.5 18 Z M32 59 L36.5 46 L32 49 L27.5 46 Z M5 32 L18 27.5 L15 32 L18 36.5 Z M59 32 L46 27.5 L49 32 L46 36.5 Z M13 13 L23 18.5 L19.5 19.5 L18.5 23 Z M51 13 L41 18.5 L44.5 19.5 L45.5 23 Z M13 51 L23 45.5 L19.5 44.5 L18.5 41 Z M51 51 L41 45.5 L44.5 44.5 L45.5 41 Z" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <span id="welcomeBadge" class="pill-badge font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-[#10b981]/10 text-[#34d399] border border-[#10b981]/35">
+              ДОБРО ПОЖАЛОВАТЬ В ГЛУБИНЫ
+            </span>
+            <h2 id="welcomeTitle" class="text-lg sm:text-xl font-bold text-[#e7f3ed] mt-1">
+              DEEPWOKEN // WIKI
+            </h2>
+          </div>
+        </div>
+        <button type="button" data-action="close-welcome" aria-label="Close welcome modal" class="p-2 rounded-lg bg-[#0b110e] hover:bg-[#101915] text-[#8aa095] hover:text-[#e7f3ed] border border-[#16261f] transition-colors shrink-0">
+          <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="welcomeBody" class="p-5 sm:p-6 space-y-4 text-xs sm:text-sm text-[#e7f3ed] leading-relaxed"></div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 sm:px-6 py-4 border-t border-[#16261f] bg-[#050807]/85">
+        <label class="inline-flex items-center gap-2 text-xs text-[#8aa095] cursor-pointer select-none hover:text-[#e7f3ed] transition-colors">
+          <input id="welcomeDontShow" type="checkbox" class="w-4 h-4 accent-[#10b981] rounded cursor-pointer" />
+          <span id="welcomeDontShowLabel">Больше не показывать при входе</span>
+        </label>
+        <button id="welcomeStartBtn" type="button" data-action="close-welcome" class="px-5 py-2 rounded-lg bg-[#10b981] hover:bg-[#34d399] text-[#050807] font-semibold text-xs sm:text-sm transition-colors shadow-[0_0_16px_rgba(16,185,129,0.28)]">
+          Начать изучение →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== BILINGUAL WIKI ENGINE & DATA ==================== -->
   <script>
     (function () {
@@ -1960,14 +2003,14 @@
             switchTab(target.getAttribute('data-tab'));
           } else if (action === 'set-sub') {
             setSubFilter(target.getAttribute('data-tab'), target.getAttribute('data-val'));
-          } else if (action === 'set-sub2') {
-            setSub2Filter(target.getAttribute('data-tab'), target.getAttribute('data-val'));
-          } else if (action === 'open-modal') {
-            openWikiModal(target.getAttribute('data-id'));
-          } else if (action === 'close-modal') {
+            } else if (action === 'close-modal') {
             closeWikiModal();
           } else if (action === 'modal-backdrop') {
             if (e.target.id === 'wikiModal') closeWikiModal();
+          } else if (action === 'close-welcome') {
+            closeWelcomeModal();
+          } else if (action === 'welcome-backdrop') {
+            if (e.target.id === 'welcomeModal') closeWelcomeModal();
           } else if (action === 'toggle-shrine-lock') {
             toggleShrineLock(target.getAttribute('data-key'));
           } else if (action === 'reset-checklist') {
@@ -1995,8 +2038,10 @@
             if (searchInput) searchInput.focus();
           }
           if (e.key === 'Escape') {
+            var welcomeModal = document.getElementById('welcomeModal');
             var modal = document.getElementById('wikiModal');
-            if (modal && !modal.classList.contains('hidden')) closeWikiModal();
+            if (welcomeModal && !welcomeModal.classList.contains('hidden')) closeWelcomeModal();
+            else if (modal && !modal.classList.contains('hidden')) closeWikiModal();
             else if (state.searchQuery) resetAllFilters(false);
           }
         });
@@ -2011,6 +2056,57 @@
         if (modal && !modal.classList.contains('hidden') && modal.dataset.currentId) {
           openWikiModal(modal.dataset.currentId);
         }
+        var welcomeModal = document.getElementById('welcomeModal');
+        if (welcomeModal && !welcomeModal.classList.contains('hidden')) {
+          renderWelcomeContent();
+        }
+      }
+
+      function renderWelcomeContent() {
+        var isRu = state.lang === 'ru';
+        document.getElementById('welcomeBadge').textContent = isRu ? 'ДОБРО ПОЖАЛОВАТЬ В ГЛУБИНЫ' : 'WELCOME TO THE DEPTHS';
+        document.getElementById('welcomeTitle').textContent = isRu ? 'DEEPWOKEN // WIKI — Энциклопедия' : 'DEEPWOKEN // WIKI — Encyclopedia';
+        document.getElementById('welcomeDontShowLabel').textContent = isRu ? 'Больше не показывать при входе' : "Don't show again on startup";
+        document.getElementById('welcomeStartBtn').textContent = isRu ? 'Открыть энциклопедию →' : 'Enter Encyclopedia →';
+
+        var body = document.getElementById('welcomeBody');
+        body.innerHTML = isRu
+          ? '<p class="text-[#8aa095]">Добро пожаловать в полную интерактивную базу знаний <strong class="text-[#e7f3ed]">Roblox Deepwoken (Verse 2)</strong>. Здесь собраны все актуальные механики, билды и гайды.</p>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+            '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f]"><div class="font-mono text-xs text-[#34d399] font-semibold">12 Разделов Wiki</div><p class="text-xs text-[#8aa095] mt-1">Оружие по подкатегориям, все Мантры 7 стихий, 17 Клятв, 15 Аспектов, 19 Колоколов и 11 Боссов.</p></div>' +
+            '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f]"><div class="font-mono text-xs text-[#34d399] font-semibold">Калькуляторы и Трекер</div><p class="text-xs text-[#8aa095] mt-1">Расчёт Shrine of Order, конструктор зелий/бомб и чек-лист прогрессии персонажа.</p></div>' +
+            '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f]"><div class="font-mono text-xs text-[#34d399] font-semibold">Мгновенный поиск ( / )</div><p class="text-xs text-[#8aa095] mt-1">Нажмите <kbd class="px-1.5 py-0.5 rounded bg-[#0b110e] border border-[#16261f] text-[#e7f3ed]">/</kbd> для поиска по всем 12 разделам сразу.</p></div>' +
+            '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f]"><div class="font-mono text-xs text-[#34d399] font-semibold">Двуязычный режим RU / EN</div><p class="text-xs text-[#8aa095] mt-1">Переключайте интерфейс и термины между русским и английским в шапке сайта.</p></div>' +
+            '</div>'
+          : '<p class="text-[#8aa095]">Welcome to the complete interactive knowledge base for <strong class="text-[#e7f3ed]">Roblox Deepwoken (Verse 2)</strong>, featuring up-to-date mechanics, builds, and boss breakdowns.</p>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">' +
+            '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f]"><div class="font-mono text-xs text-[#34d399] font-semibold">12 Wiki Sections</div><p class="text-xs text-[#8aa095] mt-1">Subcategorized Weapons, all 7 Attunement Mantras, 17 Oaths, 15 Aspects, 19 Bells & 11 Bosses.</p></div>' +
+            '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f]"><div class="font-mono text-xs text-[#34d399] font-semibold">Build Tools & Tracker</div><p class="text-xs text-[#8aa095] mt-1">Interactive Shrine of Order calculator, Alchemy potion mixer, and slot progression tracker.</p></div>' +
+            '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f]"><div class="font-mono text-xs text-[#34d399] font-semibold">Global Search ( / )</div><p class="text-xs text-[#8aa095] mt-1">Press <kbd class="px-1.5 py-0.5 rounded bg-[#0b110e] border border-[#16261f] text-[#e7f3ed]">/</kbd> anytime to search across every section simultaneously.</p></div>' +
+            '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f]"><div class="font-mono text-xs text-[#34d399] font-semibold">Bilingual RU / EN</div><p class="text-xs text-[#8aa095] mt-1">Switch seamlessly between Russian and English terminology in the top bar.</p></div>' +
+            '</div>';
+      }
+
+      function openWelcomeModal() {
+        if (safeGetStorage('dw_hide_welcome', '') === '1') return;
+        var welcomeModal = document.getElementById('welcomeModal');
+        if (!welcomeModal) return;
+        renderWelcomeContent();
+        welcomeModal.classList.remove('hidden');
+        welcomeModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeWelcomeModal() {
+        var welcomeModal = document.getElementById('welcomeModal');
+        if (!welcomeModal) return;
+        var dontShow = document.getElementById('welcomeDontShow');
+        if (dontShow && dontShow.checked) {
+          safeSetStorage('dw_hide_welcome', '1');
+        }
+        welcomeModal.classList.add('hidden');
+        welcomeModal.classList.remove('flex');
+        document.body.style.overflow = '';
       }
 
       function renderApp() {
@@ -2188,10 +2284,10 @@
           html += '<button type="button" data-action="set-sub2" data-tab="' + tabKey + '" data-val="all" class="' + allSub2Cls + '">' + t.allSubcats + '</button>';
           html += sub2Options.map(function (s2) {
             var act2 = activeSub2 === s2.val;
-            var cls2 = act2
               ? 'px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-[#10b981]/20 text-[#34d399] border border-[#10b981]/50'
               : 'px-2.5 py-1 rounded-md text-xs font-mono bg-[#050807] text-[#8aa095] hover:text-[#e7f3ed] border border-[#16261f]';
             return '<button type="button" data-action="set-sub2" data-tab="' + tabKey + '" data-val="' + s2.val + '" class="' + cls2 + '">' + s2[lang] + '</button>';
+            var cls2 = act2
           }).join('');
           html += '</div>';
         }
@@ -2913,10 +3009,12 @@
         document.addEventListener('DOMContentLoaded', function () {
           initEvents();
           renderApp();
+          openWelcomeModal();
         });
       } else {
         initEvents();
         renderApp();
+        openWelcomeModal();
       }
     })();
   </script>
