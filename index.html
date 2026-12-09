@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DEEPWOKEN // WIKI — Полная Энциклопедия и Калькуляторы (RU / EN)</title>
 
+  <!-- Favicon: встроенная неоново-изумрудная эмблема (SVG) + поддержка скачанного файла favicon.png -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23050807'/><circle cx='32' cy='32' r='26' fill='none' stroke='%2310b981' stroke-opacity='0.35' stroke-width='1.5'/><circle cx='32' cy='32' r='13' fill='none' stroke='%2334d399' stroke-width='2.4'/><path d='M32 6 L36 18 L32 15 L28 18 Z M32 58 L36 46 L32 49 L28 46 Z M6 32 L18 28 L15 32 L18 36 Z M58 32 L46 28 L49 32 L46 36 Z M14 14 L23 19 L20 20 L19 23 Z M50 14 L41 19 L44 20 L45 23 Z M14 50 L23 45 L20 44 L19 41 Z M50 50 L41 45 L44 44 L45 41 Z' fill='%2334d399'/></svg>" />
+  <link rel="alternate icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
   <!-- Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -96,12 +101,11 @@
         <!-- Brand -->
         <div class="flex items-center justify-between gap-3">
           <button type="button" data-action="go-home" class="flex items-center gap-3 text-left group focus:outline-none">
-            <div class="w-9 h-9 rounded-lg bg-[#0b110e] border border-[#16261f] group-hover:border-[#10b981] flex items-center justify-center transition-colors shrink-0">
-              <svg class="w-5 h-5 text-[#10b981] group-hover:text-[#34d399] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <polygon points="12 2 21 12 12 22 3 12 12 2" />
-                <circle cx="12" cy="12" r="3" />
-                <line x1="12" y1="2" x2="12" y2="6.5" />
-                <line x1="12" y1="17.5" x2="12" y2="22" />
+            <div class="w-9 h-9 rounded-lg bg-[#0b110e] border border-[#16261f] group-hover:border-[#10b981] shadow-[0_0_14px_rgba(16,185,129,0.2)] flex items-center justify-center transition-all shrink-0">
+              <svg class="w-5 h-5 text-[#34d399] drop-shadow-[0_0_6px_rgba(52,211,153,0.65)] transition-colors" viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="32" r="26" stroke="#10b981" stroke-opacity="0.4" stroke-width="2" />
+                <circle cx="32" cy="32" r="13" stroke="currentColor" stroke-width="3" />
+                <path d="M32 5 L36.5 18 L32 15 L27.5 18 Z M32 59 L36.5 46 L32 49 L27.5 46 Z M5 32 L18 27.5 L15 32 L18 36.5 Z M59 32 L46 27.5 L49 32 L46 36.5 Z M13 13 L23 18.5 L19.5 19.5 L18.5 23 Z M51 13 L41 18.5 L44.5 19.5 L45.5 23 Z M13 51 L23 45.5 L19.5 44.5 L18.5 41 Z M51 51 L41 45.5 L44.5 44.5 L45.5 41 Z" fill="currentColor" />
               </svg>
             </div>
             <div>
@@ -316,6 +320,7 @@
             notes: 'Примечания и синергии',
           },
           tabs: {
+            overview: 'Главная / Обзор',
             weapons: 'Оружие (4 кат.)',
             mantras: 'Мантры (Все стихии)',
             oaths: 'Клятвы (17)',
@@ -397,6 +402,7 @@
             notes: 'Notes & Build Synergies',
           },
           tabs: {
+            overview: 'Home / Overview',
             weapons: 'Weapons (4 Cat.)',
             mantras: 'Mantras (All Elements)',
             oaths: 'Oaths (17)',
@@ -1904,7 +1910,7 @@
       // ==================== STATE ====================
       var state = {
         lang: safeGetStorage('dw_lang', 'ru') === 'en' ? 'en' : 'ru',
-        activeTab: 'weapons',
+        activeTab: 'overview',
         searchQuery: '',
         subFilters: {
           weapons: 'all',
@@ -2044,12 +2050,16 @@
       function renderNavTabs() {
         var t = UI_TEXT[state.lang];
         var nav = document.getElementById('mainNavTabs');
-        // Echoes placed at the end of content tabs as requested
-        var tabKeys = ['weapons', 'mantras', 'oaths', 'aspects', 'bells', 'bosses', 'enchants', 'equipment', 'alchemy', 'progression', 'echoes', 'tools'];
+        // Overview first, Echoes placed at the end of content tabs as requested
+        var tabKeys = ['overview', 'weapons', 'mantras', 'oaths', 'aspects', 'bells', 'bosses', 'enchants', 'equipment', 'alchemy', 'progression', 'echoes', 'tools'];
 
         nav.innerHTML = tabKeys
           .map(function (key) {
-            var count = key === 'tools' ? 3 : WIKI_DATA.filter(function (d) { return d.tab === key; }).length;
+            var badgeVal = key === 'overview'
+              ? 'VERSE 2'
+              : key === 'tools'
+                ? '3'
+                : String(WIKI_DATA.filter(function (d) { return d.tab === key; }).length);
             var isActive = !state.searchQuery && state.activeTab === key;
             var cls = isActive
               ? 'px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all whitespace-nowrap flex items-center gap-2 bg-[#10b981]/15 text-[#34d399] border border-[#10b981]/50'
@@ -2057,7 +2067,7 @@
 
             return '<button type="button" data-action="switch-tab" data-tab="' + key + '" class="' + cls + '">' +
               '<span>' + t.tabs[key] + '</span>' +
-              '<span class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-[#050807]/85 text-[#8aa095]">' + count + '</span>' +
+              '<span class="font-mono text-[11px] px-1.5 py-0.2 rounded bg-[#050807]/85 text-[#8aa095]">' + badgeVal + '</span>' +
               '</button>';
           })
           .join('');
@@ -2079,7 +2089,7 @@
         state.sub2Filters.weapons = 'all';
         state.sub2Filters.mantras = 'all';
         document.getElementById('globalSearchInput').value = '';
-        if (goFirstTab) state.activeTab = 'weapons';
+        if (goFirstTab) state.activeTab = 'overview';
         renderNavTabs();
         renderMainArea();
       }
@@ -2115,6 +2125,11 @@
         }
 
         searchSection.classList.add('hidden');
+        if (state.activeTab === 'overview') {
+          updateCounters(WIKI_DATA.length);
+          container.innerHTML = buildOverviewTab();
+          return;
+        }
         if (state.activeTab === 'tools') {
           updateCounters(3);
           container.innerHTML = buildToolsTab();
@@ -2433,6 +2448,215 @@
         modal.classList.add('hidden');
         modal.classList.remove('flex');
         document.body.style.overflow = '';
+      }
+
+      // ==================== TAB 0: HOME / OVERVIEW ====================
+      function buildOverviewTab() {
+        var lang = state.lang;
+        var t = UI_TEXT[lang];
+        var isRu = lang === 'ru';
+
+        var pillars = isRu
+          ? [
+              {
+                tag: 'ГЕОГРАФИЯ МИРА',
+                badge: 'Luminants & Depths',
+                title: 'Мир Луминантов и Двух Слоёв Глубин',
+                intro: 'Океан Песни разделён на два поверхностных региона и многоуровневую подводную бездну:',
+                points: [
+                  ['Etrean Luminant (Power 1–12):', 'стартовые острова (Etris, Isle of Vigils, Lower/Upper Erisia, Minityrsa) и поместье Duke Erisia.'],
+                  ['Eastern Luminant (Power 12–20):', 'опасные воды (Songseeker Wilds, Starswept Valley, Miner\'s Landing, Boatman\'s Watch, Voidsea).'],
+                  ['The Depths (Layer 1 & Layer 2):', 'Слой 1 (Celtor Wastes) и Слой 2 (Eternal Gale и New Kyrsa с защитным 15-мин. баффом Light Hook).']
+                ]
+              },
+              {
+                tag: 'СИСТЕМА ЖИЗНЕЙ',
+                badge: 'Permadeath & Wipe',
+                title: 'Перманентная смерть, Stained и Wipe',
+                intro: 'Каждая гибель приближает персонажа к бездне, но даёт шанс выбраться обратно:',
+                points: [
+                  ['2 жизни на поверхности:', 'первая смерть оставляет полоску HP чистой; вторая оскверняет её (Stained — ржавый оттенок).'],
+                  ['Погружение в Layer 1:', 'гибель со Stained-полоской отправляет в Глубины. Подъём на поверхность открывается после победы в Depths Trial (Enforcer / Squibbo).'],
+                  ['Окончательный Wipe:', 'смерть внутри Глубин стирает слот и переносит душу в Fragments of Self с начислением валюты Echoes.']
+                ]
+              },
+              {
+                tag: 'ПОСТРОЕНИЕ БИЛДОВ',
+                badge: 'Power 1–20 & Shrines',
+                title: 'Прогрессия Power 1–20 и Святилища',
+                intro: 'Максимальный уровень персонажа — Power 20 (327 суммарных очков характеристик):',
+                points: [
+                  ['15 очков = +1 Power:', 'тренируйте статы через Training Gear и сражения; при каждом уровне тянутся карты талантов и мантр.'],
+                  ['Снятие капа 75 → 100 (Unbound):', 'выполните испытание тренера характеристики, чтобы поднять стат выше 75 до лимита 100.'],
+                  ['Pre-Shrine и Shrine of Order:', 'возьмите дорогие таланты на 80–90 статов, затем выровняйте билд у Shrine of Order (снижение не более чем на 25 пунктов).']
+                ]
+              }
+            ]
+          : [
+              {
+                tag: 'WORLD GEOGRAPHY',
+                badge: 'Luminants & Depths',
+                title: 'The Luminants & Two Layers of The Depths',
+                intro: 'The oceanic world is divided into two surface seas and a multi-layered abyss below:',
+                points: [
+                  ['Etrean Luminant (Power 1–12):', 'Starter seas (Etris, Isle of Vigils, Lower/Upper Erisia, Minityrsa) and Duke Erisia\'s Manor.'],
+                  ['Eastern Luminant (Power 12–20):', 'High-danger waters (Songseeker Wilds, Starswept Valley, Miner\'s Landing, Boatman\'s Watch, Voidsea).'],
+                  ['The Depths (Layer 1 & Layer 2):', 'Layer 1 (Celtor Wastes) and Layer 2 (The Eternal Gale & New Kyrsa protected by the 15-min Light Hook).']
+                ]
+              },
+              {
+                tag: 'LIFE SYSTEM',
+                badge: 'Permadeath & Wipe',
+                title: 'Permadeath, Stained Health & Wipe',
+                intro: 'Every death pulls your character closer to the abyss while offering ways to escape:',
+                points: [
+                  ['2 Surface Lives:', 'Your first death leaves the HP bar clean; the second stains it (Stained rusty tint, cleansed by Power Up or Sinner\'s Ash).'],
+                  ['Sinking to Layer 1:', 'Dying while Stained sends you to The Depths. Ascend via the central elevator after clearing your Depths Trial.'],
+                  ['Permanent Wipe:', 'Dying inside The Depths wipes the slot, sending your soul to Fragments of Self to claim Echoes.']
+                ]
+              },
+              {
+                tag: 'BUILD PROGRESSION',
+                badge: 'Power 1–20 & Shrines',
+                title: 'Power 1–20 Progression & Deep Shrines',
+                intro: 'Maximum character level is Power 20 (327 total attribute points):',
+                points: [
+                  ['15 Points = +1 Power:', 'Train stats via Training Gear and combat XP; each Power Up grants Talent and Mantra card draws.'],
+                  ['75 → 100 Unbound Cap:', 'Complete each attribute trainer\'s trial to unlock stat scaling past 75 up to 100.'],
+                  ['Pre-Shrine & Shrine of Order:', 'Grab high-stat talents early, then equalize stats at Shrine of Order (25-point max reduction cap).']
+                ]
+              }
+            ];
+
+        var coreAttrs = isRu
+          ? [
+              { code: 'STR', name: 'Сила (Strength)', desc: 'Увеличивает урон по стойке (Posture) и пробитие брони. Пороги: 25 STR (Bulldozer), 40 STR (Showstopper), 90 STR (Million Ton Piercer).' },
+              { code: 'FTD', name: 'Стойкость (Fortitude)', desc: 'Даёт +0.5 HP за единицу и физическую защиту. Пороги: 40 FTD (Exo Skeleton), 50 FTD (To the Finish), 90 FTD (Reinforced Armor).' },
+              { code: 'AGL', name: 'Ловкость (Agility)', desc: 'Увеличивает дистанцию переката, скорость паркура и окна уклонения. Пороги: 25 AGL (Speed Demon), 40 AGL (Ghost), 60 AGL (Tap Dancer).' },
+              { code: 'INT', name: 'Интеллект (Intelligence)', desc: 'Даёт +0.5 Ether и усиливает зелья. Пороги: 40 INT (Overflowing Dam), 45 INT (Master Craftsman), 75 INT (Saltchemist).' },
+              { code: 'WLL', name: 'Сила Воли (Willpower)', desc: 'Защищает Рассудок (Sanity) в Глубинах. Пороги: 20 WLL (Old Habits), 40 WLL (Azure Flames / Blindseer), 100 FTD + 100 WLL (Brick Wall).' },
+              { code: 'CHA', name: 'Харизма (Charisma)', desc: 'Накладывает статус Charm (-10% урона врага, +10% вашего урона). Пороги: 25 CHA (Charismatic Cast + Tough Love), 55 CHA (Chaotic Charm).' }
+            ]
+          : [
+              { code: 'STR', name: 'Strength', desc: 'Boosts Posture damage and Armor PEN. Key breakpoints: 25 STR (Bulldozer), 40 STR (Showstopper), 90 STR (Million Ton Piercer).' },
+              { code: 'FTD', name: 'Fortitude', desc: 'Grants +0.5 HP per point and physical defense. Breakpoints: 40 FTD (Exo Skeleton), 50 FTD (To the Finish), 90 FTD (Reinforced Armor).' },
+              { code: 'AGL', name: 'Agility', desc: 'Increases roll distance, climb speed, and dodge windows. Breakpoints: 25 AGL (Speed Demon), 40 AGL (Ghost), 60 AGL (Tap Dancer).' },
+              { code: 'INT', name: 'Intelligence', desc: 'Grants +0.5 Ether and potion potency. Breakpoints: 40 INT (Overflowing Dam), 45 INT (Master Craftsman), 75 INT (Saltchemist).' },
+              { code: 'WLL', name: 'Willpower', desc: 'Protects Sanity in The Depths. Breakpoints: 20 WLL (Old Habits), 40 WLL (Azure Flames / Blindseer), 100 FTD + 100 WLL (Brick Wall).' },
+              { code: 'CHA', name: 'Charisma', desc: 'Applies Charm (-10% enemy DMG, +10% your DMG). Breakpoints: 25 CHA (Charismatic Cast + Tough Love), 55 CHA (Chaotic Charm).' }
+            ];
+
+        var quickNavCards = [
+          { tab: 'weapons', badge: '4 CAT', descRu: 'Light, Medium, Heavy и Elemental — разделение по подкатегориям.', descEn: 'Light, Medium, Heavy & Elemental split into weapon subcategories.', icon: '<path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/>' },
+          { tab: 'mantras', badge: '8 PATHS', descRu: 'Все мантры Огня, Льда, Грома, Ветра, Тени, Металла, Крови и Без магии.', descEn: 'Complete Mantra lists across all 7 Attunements & Attunementless.', icon: '<path d="M12 2L15 8L21 9L16.5 14L18 20L12 17L6 20L7.5 14L3 9L9 8L12 2Z"/>' },
+          { tab: 'oaths', badge: '17 OATHS', descRu: 'Все 17 Клятв от Oathless и Dawnwalker до Bladeharper и Soulbreaker.', descEn: 'All 17 Oaths from Oathless & Dawnwalker to Bladeharper & Soulbreaker.', icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
+          { tab: 'aspects', badge: '15 RACES', descRu: 'Все 15 Аспектов (Рас), врождённые бонусы +2/+2 и пассивки.', descEn: 'All 15 Aspects (Races), innate +2/+2 stat bonuses & passives.', icon: '<circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/>' },
+          { tab: 'bells', badge: '19 + 3', descRu: '17 обычных и 2 легендарных Колокола (Corrupted) + 3 Мурмура.', descEn: '17 Normal & 2 Legendary Bells (Corrupted downsides) + 3 Murmurs.', icon: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>' },
+          { tab: 'bosses', badge: '11 BOSSES', descRu: 'Разбор атак (Parry / Dodge), фаз и лута всех 11 великих боссов.', descEn: 'Attack breakdowns (Parry / Dodge), phases & loot for all 11 bosses.', icon: '<path d="M12 2a9 9 0 0 0-9 9c0 4 2.5 7 6 8.5V22h6v-2.5c3.5-1.5 6-4.5 6-8.5a9 9 0 0 0-9-9z"/>' },
+          { tab: 'enchants', badge: '19+11+23', descRu: 'Энчанты оружия и брони, 6 Джемов и 17 Модификаторов мантр.', descEn: 'Weapon & Armor Enchants, 6 Mantra Gems & 17 Modifiers / Sparks.', icon: '<polygon points="12 2 19 9 12 22 5 9 12 2"/>' },
+          { tab: 'equipment', badge: '8 SHRINES', descRu: 'Master Outfits, Кольца, Реликвии и все 8 Глубинных Святилищ.', descEn: 'Master Outfits, Rings, Relics & all 8 Deep Shrines.', icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/>' },
+          { tab: 'alchemy', badge: 'POTIONS', descRu: 'Основы, цвета реагентов, боевые зелья, бомбы и кулинария.', descEn: 'Bases, reagent colors, combat potions, bombs & campfire food.', icon: '<path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/>' },
+          { tab: 'progression', badge: '10 FACTIONS', descRu: 'Маршрут Power 1–20, тренеры Unbound (75+) и все 10 фракций.', descEn: 'Power 1–20 leveling route, 75+ Unbound trainers & 10 factions.', icon: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>' },
+          { tab: 'echoes', badge: 'MAX 421', descRu: 'Ранги E → W, 27 испытаний Эха, 12 модификаторов и магазин.', descEn: 'E → W ranks, 27 Echo Triumphs, 12 Modifiers & Account Shop.', icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>' },
+          { tab: 'tools', badge: '3 TOOLS', descRu: 'Калькулятор Shrine of Order, миксер зелий и чек-лист билда.', descEn: 'Shrine of Order Calculator, Potion Mixer & Slot Build Tracker.', icon: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/>' }
+        ];
+
+        var html = '<div class="space-y-8">';
+
+        // 1. HERO BANNER WITH NEON EMERALD EMBLEM
+        html += '<section class="p-6 sm:p-8 rounded-2xl bg-[#0b110e] border border-[#16261f] relative overflow-hidden">';
+        html += '<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">';
+        html += '<div class="flex items-start gap-4 sm:gap-5 max-w-3xl">';
+        html += '<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#050807] border border-[#10b981]/50 shadow-[0_0_25px_rgba(16,185,129,0.22)] flex items-center justify-center shrink-0">';
+        html += '<svg class="w-9 h-9 sm:w-10 sm:h-10 text-[#34d399] drop-shadow-[0_0_8px_rgba(52,211,153,0.75)]" viewBox="0 0 64 64" fill="none">' +
+          '<circle cx="32" cy="32" r="26" stroke="#10b981" stroke-opacity="0.45" stroke-width="2" />' +
+          '<circle cx="32" cy="32" r="13" stroke="currentColor" stroke-width="2.8" />' +
+          '<path d="M32 5 L36.5 18 L32 15 L27.5 18 Z M32 59 L36.5 46 L32 49 L27.5 46 Z M5 32 L18 27.5 L15 32 L18 36.5 Z M59 32 L46 27.5 L49 32 L46 36.5 Z M13 13 L23 18.5 L19.5 19.5 L18.5 23 Z M51 13 L41 18.5 L44.5 19.5 L45.5 23 Z M13 51 L23 45.5 L19.5 44.5 L18.5 41 Z M51 51 L41 45.5 L44.5 44.5 L45.5 41 Z" fill="currentColor" />' +
+          '</svg>';
+        html += '</div>';
+        html += '<div class="space-y-2">';
+        html += '<div class="flex flex-wrap items-center gap-2">';
+        html += '<span class="pill-badge font-mono text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#10b981]/10 text-[#34d399] border border-[#10b981]/35">' + (isRu ? 'ГЛАВНАЯ СТРАНИЦА • VERSE 2 АРХИВ' : 'HOME PAGE • VERSE 2 ARCHIVE') + '</span>';
+        html += '<span class="pill-badge font-mono text-[11px] px-2.5 py-0.5 rounded bg-[#050807] text-[#8aa095] border border-[#16261f]">RU / EN LIVE</span>';
+        html += '</div>';
+        html += '<h1 class="text-xl sm:text-3xl font-bold text-[#e7f3ed] tracking-tight">' + (isRu ? 'Полная энциклопедия Roblox Deepwoken' : 'Complete Roblox Deepwoken Encyclopedia') + '</h1>';
+        html += '<p class="text-xs sm:text-sm text-[#8aa095] leading-relaxed">' + (isRu
+          ? 'Единый лаконичный справочник по всем системам Deepwoken: оружие по подкатегориям, все мантры 7 стихий, 17 Клятв, 15 Аспектов, 19 Колоколов, 3 Мурмура, тактика на 11 Боссов, Энчанты, Алхимия и интерактивные калькуляторы.'
+          : 'Unified minimalist compendium covering every Deepwoken system: subcategorized weapons, all 7 attunement Mantra rosters, 17 Oaths, 15 Aspects, 19 Resonances, 3 Murmurs, 11 Boss breakdowns, Enchants, Alchemy, and live build calculators.') + '</p>';
+        html += '</div></div>';
+
+        // Quick KPI Metrics
+        html += '<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5 shrink-0">';
+        html += '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f] text-center min-w-[105px]"><div class="font-mono text-base sm:text-lg font-bold text-[#34d399]">PWR 20</div><div class="text-[11px] text-[#8aa095]">' + (isRu ? '327 очк. статов' : '327 Stat Pts') + '</div></div>';
+        html += '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f] text-center min-w-[105px]"><div class="font-mono text-base sm:text-lg font-bold text-[#34d399]">17 OATHS</div><div class="text-[11px] text-[#8aa095]">' + (isRu ? '15 Аспектов' : '15 Aspects') + '</div></div>';
+        html += '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f] text-center min-w-[105px]"><div class="font-mono text-base sm:text-lg font-bold text-[#34d399]">19 BELLS</div><div class="text-[11px] text-[#8aa095]">' + (isRu ? '+ 3 Мурмура' : '+ 3 Murmurs') + '</div></div>';
+        html += '<div class="p-3 rounded-xl bg-[#050807] border border-[#16261f] text-center min-w-[105px]"><div class="font-mono text-base sm:text-lg font-bold text-[#34d399]">421 ECHO</div><div class="text-[11px] text-[#8aa095]">' + (isRu ? 'Макс. ранг W' : 'Max W-Rank') + '</div></div>';
+        html += '</div></div></section>';
+
+        // 2. THREE FUNDAMENTAL WORLD & MECHANICS PILLARS
+        html += '<section class="grid grid-cols-1 lg:grid-cols-3 gap-4">';
+        html += pillars.map(function (p) {
+          return '<article class="p-5 rounded-xl bg-[#0b110e] border border-[#16261f] flex flex-col justify-between space-y-4">' +
+            '<div class="space-y-2.5">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<span class="font-mono text-[11px] text-[#34d399] uppercase tracking-wider">' + p.tag + '</span>' +
+            '<span class="pill-badge font-mono text-[11px] px-2 py-0.5 rounded bg-[#050807] border border-[#16261f] text-[#8aa095]">' + p.badge + '</span>' +
+            '</div>' +
+            '<h2 class="text-base font-bold text-[#e7f3ed]">' + p.title + '</h2>' +
+            '<p class="text-xs text-[#8aa095] leading-relaxed">' + p.intro + '</p>' +
+            '<ul class="space-y-2 text-xs text-[#e7f3ed]">' +
+            p.points.map(function (pt) {
+              return '<li class="p-2.5 rounded-lg bg-[#050807] border border-[#16261f] leading-relaxed"><strong class="text-[#34d399]">' + pt[0] + '</strong> ' + pt[1] + '</li>';
+            }).join('') +
+            '</ul></div></article>';
+        }).join('');
+        html += '</section>';
+
+        // 3. SIX CORE ATTRIBUTES
+        html += '<section class="space-y-3">';
+        html += '<div class="flex flex-wrap items-center justify-between gap-2">';
+        html += '<h2 class="text-lg font-bold text-[#e7f3ed]">' + (isRu ? '6 Базовых характеристик и ключевые пороги (Core Attributes)' : '6 Core Attributes & Meta Talent Breakpoints') + '</h2>';
+        html += '<span class="font-mono text-xs text-[#34d399]">' + (isRu ? 'Макс. значение: 100 (102 с аспектом)' : 'Max Cap: 100 (102 with Aspect)') + '</span>';
+        html += '</div>';
+        html += '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">';
+        html += coreAttrs.map(function (attr) {
+          return '<div class="p-4 rounded-xl bg-[#0b110e] border border-[#16261f] space-y-2">' +
+            '<div class="flex items-center justify-between gap-2">' +
+            '<span class="font-semibold text-sm text-[#e7f3ed]">' + attr.name + '</span>' +
+            '<span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#10b981]/10 text-[#34d399] border border-[#10b981]/35">' + attr.code + '</span>' +
+            '</div>' +
+            '<p class="text-xs text-[#8aa095] leading-relaxed">' + attr.desc + '</p>' +
+            '</div>';
+        }).join('');
+        html += '</div></section>';
+
+        // 4. QUICK NAVIGATION DIRECTORY ACROSS ALL 12 SECTIONS WITH ICONS
+        html += '<section class="space-y-3">';
+        html += '<div class="flex flex-wrap items-center justify-between gap-2">';
+        html += '<h2 class="text-lg font-bold text-[#e7f3ed]">' + (isRu ? 'Навигатор по всем разделам энциклопедии' : 'Quick Directory Across All Wiki Sections') + '</h2>';
+        html += '<span class="font-mono text-xs text-[#8aa095]">' + (isRu ? 'Нажмите на карточку для перехода' : 'Click any section card to jump') + '</span>';
+        html += '</div>';
+        html += '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">';
+        html += quickNavCards.map(function (card) {
+          return '<button type="button" data-action="switch-tab" data-tab="' + card.tab + '" class="wiki-card rounded-xl p-4 text-left flex flex-col justify-between gap-3 group">' +
+            '<div class="space-y-2.5">' +
+            '<div class="flex items-center justify-between gap-2">' +
+            '<div class="w-8 h-8 rounded-lg bg-[#050807] border border-[#16261f] group-hover:border-[#10b981]/60 flex items-center justify-center text-[#34d399] shrink-0">' +
+            '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + card.icon + '</svg>' +
+            '</div>' +
+            '<span class="pill-badge font-mono text-[10px] px-2 py-0.5 rounded bg-[#10b981]/10 text-[#34d399] border border-[#10b981]/35">' + card.badge + '</span>' +
+            '</div>' +
+            '<h3 class="text-sm font-bold text-[#e7f3ed] group-hover:text-[#34d399] transition-colors">' + t.tabs[card.tab] + '</h3>' +
+            '<p class="text-xs text-[#8aa095] leading-relaxed">' + (isRu ? card.descRu : card.descEn) + '</p>' +
+            '</div>' +
+            '<div class="pt-2 border-t border-[#16261f]/80 font-mono text-[11px] text-[#34d399] flex items-center justify-between">' +
+            '<span>' + (isRu ? 'Открыть раздел' : 'Open Section') + '</span><span>→</span>' +
+            '</div></button>';
+        }).join('');
+        html += '</div></section>';
+
+        html += '</div>';
+        return html;
       }
 
       // ==================== TAB 12: CALCULATORS & TRACKER ====================
